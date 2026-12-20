@@ -1,0 +1,5 @@
+interface:
+  display_name: "Research and English Academic Paper Writing Guide"
+  short_description: "Course-grounded research planning and academic paper writing (v5.0.0)"
+  brand_color: "#1F4E79"
+  default_prompt: "Use $research-english-academic-paper-writing-guide to read the matching cleaned lecture transcript(s) in references/lectures/ first, then audit my research idea, paper section, figure, table, experiment, English prose, or literature review plan."
