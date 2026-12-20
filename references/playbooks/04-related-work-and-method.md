@@ -29,8 +29,9 @@ Always start by identifying the paper's actual task, exact research problem, met
    - Require a framework-level overview before formulas or implementation steps.
    - Map figure modules to section/subsection headings. The figure, headings, equations, and prose must locate each other.
    - For every module, state motivation, goal, input, output, design, connection to previous/next modules, and why this design is preferable to plausible alternatives.
-   - Split long modules into subheadings such as question-guided node attention, edge attention, and graph convolution when the procedure is complex.
-   - Allocate space according to novelty: core innovation gets detailed explanation; routine preprocessing and standard losses stay concise.
+   - Split long modules into titled `\paragraph{}` blocks (or at least two `\subsection`s when there is no `\subsubsection`, per `[ZLab: S.12]`) such as question-guided node attention, edge attention, and graph convolution when the procedure is complex.
+   - Allocate space according to novelty: core innovation gets detailed explanation; routine preprocessing and standard losses stay concise (`[ZLab: S.5]`).
+   - For simple core algorithms, include concise pseudocode or real code (e.g., PyTorch, as in *Wanda*) whenever it clarifies the operation faster than prose alone `[ZLab: FG.3]`.
 
 4. **Problem-method-experiment consistency check**
    - Verify that each method module traces back to a stated problem or motivation.
@@ -50,6 +51,16 @@ none automatically establishes a global optimum. Keep routine details concise in
 the main text while retaining all conditions needed to interpret/reproduce the
 work in methods, appendices or artifacts. Novelty does not justify omitting
 preprocessing, splits, prompts, optimization or inherited-component identity.
+
+## Placement, section sizing, and headings (T1 + ZLab structure)
+
+This resolves **T1** (Related Work placement) and integrates ZLab's structural conventions with Lecture 4's route-based synthesis:
+
+- **T1 — Related Work placement `[ZLab: S.8]`.** Default to placing **Related Work before Conclusion** (as in *ConvNeXt*) to preserve an uninterrupted `Introduction -> Method` motivation flow. Place Related Work **after Introduction** *only* when target-venue convention or genuine reader prerequisites require it — and first check whether brief prerequisite background can sit inside the Introduction instead. Regardless of placement, **always preserve Yu Jing's progressive, route-based, non-chronological synthesis** (task/problem/method layers: shared idea → solved → remaining gap → our distinction).
+- **Compact Related Work `[ZLab: S.9]`.** Aim for **2–3 solid paragraphs** (6–8 lines each, excluding citations), max **4 paragraphs**. Start each topic with `\paragraph{}` (sentence case, see Playbook 10 `[ZLab: F.5]`) and do **not** split Related Work into `\subsection`s.
+- **Concrete or question-form Method/Analysis titles `[ZLab: S.11]`.** Standard section titles (*Introduction*, *Related Work*, *Experiments*) remain fine. For Method and Analysis sections, consider a short concrete phrase or question instead of a generic label (e.g., *DyT*'s *"What Do Normalization Layers Do?"*, *ConvNeXt*'s *"Modernizing a ConvNet: a Roadmap"*).
+- **Flat heading hierarchy `[ZLab: S.12]`.** Do **not** use `\subsubsection`, and do **not** leave a lonely single `\subsection` inside a section: either drop the subsection heading and merge its prose directly into the section, or include at least two `\subsection`s.
+- **Code or pseudocode for core algorithms `[ZLab: FG.3]`.** When the core method is compact and algorithmic, show brief pseudocode or real code (e.g., PyTorch, as in *Wanda*) alongside the prose to eliminate ambiguity.
 
 ## Non-negotiable lecture principles
 
@@ -185,6 +196,8 @@ Existing studies can be broadly grouped into [route A] and [route B]. [Route A] 
 ### Related Work audit checklist
 
 - Does every cited work serve the current paper's task, problem, or method?
+- Is placement reconciled under **T1** (before Conclusion by default `[ZLab: S.8]`, or after Introduction only when venue/prerequisites demand it)?
+- Is it compact (2–4 `\paragraph{}` blocks, 6–8 lines each excl. citations, no `\subsection`s) `[ZLab: S.9]`?
 - Are works grouped by route/mechanism instead of listed by author?
 - Does each group state its limitation for the current target problem?
 - Does the section explain the current work's difference from prior work?
@@ -223,8 +236,10 @@ Design rationale. Compared with [alternative], this design better fits [problem 
 - Do section headings align with the framework figure?
 - Does every module begin with motivation and target?
 - Does every module have clear input/output boundaries?
-- Are long procedures split into smaller titled steps?
-- Is space allocated according to novelty?
+- Are long procedures split into smaller titled steps using `\paragraph{}` blocks or ≥2 `\subsection`s (no `\subsubsection`, no lonely single `\subsection`) `[ZLab: S.12]`?
+- Do Method/Analysis headings use concrete descriptions or questions where clearer than generic labels `[ZLab: S.11]`?
+- Would a short pseudocode or PyTorch snippet clarify a simple core algorithm (cf. *Wanda*) `[ZLab: FG.3]`?
+- Is space allocated according to novelty `[ZLab: S.5]`?
 - Are plausible alternatives discussed or experimentally tested?
 - Do experiments verify each key design, not only overall SOTA?
 
@@ -261,3 +276,5 @@ To address [subproblem], we first construct [representation] so that [desired pr
 - Full cleaned classroom transcript (Chinese, slide outline + proofread lecture): `references/lectures/lecture-04-related-work-and-method.md`
 - Course-wide compact rules: `references/quick-reference.md`
 - All lectures with official video/slides links: `references/lecture-index.md`
+- ZLab synthesis and tensions (T1–T6): [19-zlab-synthesis-and-tensions.md](./19-zlab-synthesis-and-tensions.md)
+- ZLab guides (Chinese): [writing-guide-cn.md](../zlab-guides/writing-guide-cn.md), [figure-guide-cn.md](../zlab-guides/figure-guide-cn.md)

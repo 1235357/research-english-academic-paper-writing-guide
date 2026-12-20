@@ -37,11 +37,31 @@ Use this sequence for drafts, revisions, paper reviews, paper outlines, figure/t
    - Ask whether performance gains are actually caused by the claimed mechanism; decompose the data or metrics to support this.
    - Encourage reproducibility: clear implementation details, hyperparameters, model components, code, anonymous links, or supplementary material.
 
-5. **Reference citation hygiene**
-   - Follow the target venue or journal template, not Google Scholar defaults or copied formats from another paper.
-   - Prefer official bibliographic sources such as DBLP, ACL Anthology, IEEE/ACM pages, publisher pages, or venue proceedings.
-   - Check authors, order, title case, venue name, year, pages, DOI, publisher, address, arXiv-vs-camera-ready status, and BibTeX keys.
-   - For many references, suggest using a tool such as rebiber to normalize BibTeX, then require manual checking.
+5. **Reference citation hygiene (`[ZLab: C.1–C.10]`)**
+   - **`[ZLab: C.1]` Precision and relevance:** every citation must support the exact claim where it appears and be more relevant than omitted alternatives.
+   - **`[ZLab: C.2]` Verify every entry really exists:** confirm title, authors, year, and paper identity (watch for same-name collisions like `XXGPT`). Never paste unverified LLM-generated BibTeX entries.
+   - **`[ZLab: C.3]` Breadth benchmark:** typical ML/CV papers carry 60+ references (often 90+ in mainstream directions) to credit prior work and position the contribution cleanly — treat as a sanity benchmark, never citation padding.
+   - **`[ZLab: C.4]` Balanced citation density:** avoid extreme deserts or walls of citations concentrated in one paragraph.
+   - **`[ZLab: C.5]` `\citet` vs `\citep` removal test:** remove the citation mentally — if the sentence stays grammatical, use `\citep`; if it breaks, use `\citet`.
+   - **`[ZLab: C.6]` Clean `.bib` formatting (harmonized with Lecture 10):** verify paper identity and publication status first against authoritative sources (DBLP, ACL Anthology, IEEE/ACM/publisher pages, per `[ZLab: C.2]`). For clean ML/CV BibTeX formatting, Google Scholar can serve as a convenient starting template *only after* that verification, then normalize as follows (unless the target venue template *explicitly requires* pages/volume):
+     - Use 4-letter conference abbreviations (`CVPR`, `ICML`, etc.), not full proceedings names.
+     - Strip `pages` and `volume` fields unless venue rules require them.
+     - Use `@inproceedings` for conferences and `@article` for arXiv preprints.
+     - Always prefer the formally published venue entry over the arXiv entry once published (`rebiber` below automates much of this).
+   - **`[ZLab: C.7]` No duplicate BibTeX entries.**
+   - **`[ZLab: C.8]` Space before citations:** verify a space separates preceding prose and `\cite*` (e.g., `prior work \citep{...}`).
+   - **`[ZLab: C.9]` Chronological ordering:** order multi-paper citations chronologically (e.g., `A et al. 2023; B et al. 2025`).
+   - **`[ZLab: C.10]` Soft citation link color:** avoid harsh red, pink, or light green citation links; use a calm blue such as *MAE*'s `#0071BC`:
+
+     ```latex
+     \usepackage{xcolor}
+     \usepackage[pagebackref=false, breaklinks=true, colorlinks,
+                 citecolor=citecolor, linkcolor=linkcolor, bookmarks=false]{hyperref}
+     \definecolor{citecolor}{HTML}{0071BC} % citation links
+     \definecolor{linkcolor}{HTML}{ED1C24} % internal links (ref, TOC, etc.)
+     ```
+
+   - For many references, normalize with `rebiber` (below), then manually check every entry against the target venue template.
 
 6. **Academic ethics**
    - Treat plagiarism as a red line: results, figures, tables, code, text, problem framing, and ideas all require integrity and attribution.
@@ -57,6 +77,18 @@ Use this sequence for drafts, revisions, paper reviews, paper outlines, figure/t
      accusations/disputes rather than adjudicated verdicts when discussing
      them, and do not fabricate or guess at case specifics that are not
      independently verified.
+
+### Formatting consistency rules (`[ZLab: F.1–F.7]`)
+
+Enforce these formatting details uniformly across body text, tables, figures, and captions:
+
+- **`[ZLab: F.1]` Global consistency:** pick one convention and hold it everywhere — italicize `e.g.` everywhere or nowhere; never mix en-dashes and em-dashes; avoid alternating `GPT-6` vs `GPT 6` or `pre-training` vs `pretraining`.
+- **`[ZLab: F.2]` Restraint with dashes:** avoid more than a few em-dashes (`---` or `--`) across the whole paper unless strictly necessary; remove AI-inserted dashes (for readable prose, not detector gaming — Playbook 17).
+- **`[ZLab: F.3]` Sparing bold:** bold only what truly needs visual anchor; avoid bolding whole sentences or multiple phrases per paragraph (when everything is bold, nothing stands out).
+- **`[ZLab: F.4]` Sentence case:** capitalize only sentence starts, titles, and proper nouns. Use sentence case after colons (`:`), dashes (`—`), and list markers, as well as in table headers and figure labels.
+- **`[ZLab: F.5]` Paragraph heading macro (*MAE* style):** prefer `\renewcommand{\paragraph}[1]{\vspace{1.25mm}\noindent\textbf{#1}}` with sentence case (e.g., `Mask sampling strategy.`), kept consistent throughout.
+- **`[ZLab: F.6]` Appropriate numeric precision:** in most tables and prose, one decimal place (`81.2%`) is cleaner and more honest than `81.23%`.
+- **`[ZLab: F.7]` Consistent math-mode numbers:** format numbers either inside math mode (`$82.8$`) or outside (`82.8`) consistently — prose and tables may pick different conventions, provided each stays uniform paper-wide.
 
 ### Named resources from the lecture
 
@@ -140,10 +172,9 @@ Use this checklist before submission or when reviewing any academic draft.
 ### 5. Reference citation hygiene
 
 - Follow the target venue or journal template.
-- Do not trust Google Scholar export without checking.
-- Prefer DBLP, ACL Anthology, IEEE/ACM/publisher pages, or official proceedings.
-- Check complete authors, title, venue, year, pages, DOI, address, publisher, and arXiv-to-camera-ready updates.
-- Normalize BibTeX with tools if helpful, then manually verify.
+- Do not trust raw Google Scholar exports blindly (`[ZLab: C.2]`): verify every entry exists and matches the right paper via DBLP, ACL Anthology, IEEE/ACM/publisher pages, or official proceedings first, then apply `[ZLab: C.6]` formatting (4-letter venues, strip pages/volume unless required, `@inproceedings` vs `@article`, published over arXiv).
+- Check `\citet`/`\citep` removal test (`[ZLab: C.5]`), duplicates (`[ZLab: C.7]`), space before cite (`[ZLab: C.8]`), chronological order (`[ZLab: C.9]`), balanced density (`[ZLab: C.4]`), typical 60–90+ ref breadth (`[ZLab: C.3]`), and soft blue citecolor `#0071BC` (`[ZLab: C.10]`).
+- Normalize BibTeX with tools (`rebiber`) if helpful, then manually verify.
 
 ### 6. Academic ethics
 
@@ -159,3 +190,5 @@ Use this checklist before submission or when reviewing any academic draft.
 - Full cleaned classroom transcript (Chinese, slide outline + proofread lecture): `references/lectures/lecture-10-terminology-symbols-figures-references.md`
 - Course-wide compact rules: `references/quick-reference.md`
 - All lectures with official video/slides links: `references/lecture-index.md`
+- ZLab synthesis and tensions (T1–T6): [19-zlab-synthesis-and-tensions.md](./19-zlab-synthesis-and-tensions.md)
+- ZLab Writing Guide source copy (Chinese): [writing-guide-cn.md](../zlab-guides/writing-guide-cn.md)

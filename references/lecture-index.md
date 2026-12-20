@@ -35,7 +35,7 @@ All 14 published Bilibili videos are included locally as proofread, filler-free 
 
 ## Extension Playbooks (Beyond the Course Lectures)
 
-Playbooks 13–18 extend the course with evidence-integrity, figure-rendering, table-design, fast-reader triage, prose-rhythm, and deadline-sprint workflows. They are skill extensions rather than transcribed lecture content.
+Playbooks 13–21 extend the course with evidence-integrity, figure-rendering, table-design, fast-reader triage, prose-rhythm, deadline-sprint, ZLab synthesis, EGM cold-read acceptance, and code-release/dissemination workflows. They are skill extensions rather than transcribed lecture content.
 
 | # | Playbook | Scope | Related Lectures |
 |---|---|---|---|
@@ -45,3 +45,23 @@ Playbooks 13–18 extend the course with evidence-integrity, figure-rendering, t
 | 16 | [16-fast-reader-and-skim-path.md](playbooks/16-fast-reader-and-skim-path.md) | Fast-reader skim contract (title, abstract, figures, tables alone) | Extension |
 | 17 | [17-native-register-and-ai-detection.md](playbooks/17-native-register-and-ai-detection.md) | Native academic register, prose rhythm, AI-detector ethics | [L09](lectures/lecture-09-concise-and-rigorous.md) (companion) |
 | 18 | [18-submission-sprint-discipline.md](playbooks/18-submission-sprint-discipline.md) | Frozen baselines, concurrent editors, venue forms, final-sprint checks | Extension |
+| 19 | [19-zlab-synthesis-and-tensions.md](playbooks/19-zlab-synthesis-and-tensions.md) | Yu Jing ↔ ZLab 79+10 mapping, resolved tensions `T1–T6`, LaTeX & matplotlib templates | [L00](lectures/lecture-00-series-overview.md)–[L12](lectures/lecture-12-find-papers-literature-review.md) |
+| 20 | [20-egm-cold-read-acceptance-gate.md](playbooks/20-egm-cold-read-acceptance-gate.md) | EGM fresh-context 3-Goldfish cold-read gate (full 79+10+12 rubric & human signoff) | [L01](lectures/lecture-01-overview.md)–[L12](lectures/lecture-12-find-papers-literature-review.md) |
+| 21 | [21-code-release-and-dissemination.md](playbooks/21-code-release-and-dissemination.md) | Project setup (`P.1–P.5`), appendix (`AP.1–AP.8`), code release (`CR.1–CR.4`), dissemination (`D.1–D.6`) | Extension |
+
+## 配套开源指南：普林斯顿刘壮教授（ZLab）论文写作与图表指南
+
+Upstream CC-BY-4.0 guides by Zhuang Liu / Zhuang Liu Lab @ Princeton University, mirrored verbatim under `references/zlab-guides/` with local cross-links.
+
+| Guide | Local Copies | Upstream Source | Scope / Canonical Sections |
+|---|---|---|---|
+| Writing Guide | [writing-guide-cn.md](zlab-guides/writing-guide-cn.md) · [writing-guide-en.md](zlab-guides/writing-guide-en.md) | [zlab-princeton-internal/writing-guide](https://github.com/zlab-princeton-internal/writing-guide) | 79 numbered rules (`G.1–D.6`: `G` 5, `S` 12, `L` 10, `F` 7, `LA` 4, `C` 10, `AP` 8, `P` 5, `LLM` 4, `SUB` 4, `CR` 4, `D` 6) + Useful LaTeX macros (`microtype`, `\xspace`, `hyperref` colors, `\paragraph`, `\ifcomments`) |
+| Figure & Table Guide | [figure-guide-cn.md](zlab-guides/figure-guide-cn.md) · [figure-guide-en.md](zlab-guides/figure-guide-en.md) | [zlab-princeton-internal/figure-guide](https://github.com/zlab-princeton-internal/figure-guide) | Canonical 10 sections: `FG.1` General Principle (总则), `FG.2` Font (字体), `FG.3` Content (内容), `FG.4` Diagrams (示意图), `FG.5` Plots/matplotlib, `FG.6` Tables (表格, incl. `x`/`\shline`/`\tablestyle`), `FG.7` Captions, `FG.8` Layout (布局), `FG.9` Variety & Rhythm (多样性与节奏), `FG.10` Tools & Export (工具与导出) |
+
+### Key Bundled Examples (`zlab-guides/examples/`, 34 files incl. `page_demo/`)
+
+- **LaTeX tables (good vs. bad)**: [good_table.tex](zlab-guides/examples/good_table.tex), [bad_table.tex](zlab-guides/examples/bad_table.tex), [good_table.png](zlab-guides/examples/good_table.png), [bad_table.png](zlab-guides/examples/bad_table.png)
+- **HTML diagrams (simple vs. complex vs. AI style)**: [diagram_simple.html](zlab-guides/examples/diagram_simple.html), [diagram_complex.html](zlab-guides/examples/diagram_complex.html), [diagram_ai_style.html](zlab-guides/examples/diagram_ai_style.html) (plus [make_diagrams.py](zlab-guides/examples/make_diagrams.py) and rendered PNGs)
+- **Page-scale font-size demo**: [make_page_demo.py](zlab-guides/examples/make_page_demo.py) with `zlab-guides/examples/page_demo/` ([cvpr.sty](zlab-guides/examples/page_demo/cvpr.sty), [page_good.tex](zlab-guides/examples/page_demo/page_good.tex), [page_bad.tex](zlab-guides/examples/page_demo/page_bad.tex), plot PDFs)
+- **Visual comparison PNGs**: [make_compare.py](zlab-guides/examples/make_compare.py), `compare_page_{cn,en}.png`, `compare_pipeline_{cn,en}.png`, `compare_table_{cn,en}.png`, `compare_ai_style_{cn,en}.png`
+- **Reference paper figures**: [moco_fig1.png](zlab-guides/examples/moco_fig1.png), [wanda_algo.png](zlab-guides/examples/wanda_algo.png), [wanda_fig1.png](zlab-guides/examples/wanda_fig1.png), [dyt_diagram.png](zlab-guides/examples/dyt_diagram.png), [plot_template.png](zlab-guides/examples/plot_template.png), [reward_types.png](zlab-guides/examples/reward_types.png)

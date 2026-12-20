@@ -27,10 +27,11 @@ For detailed course-derived explanations and full teaching examples, consult `re
 Use five requirements as a review checklist:
 
 - Consistency: experiments must support the theory, method, and introduction motivation.
-- Core results: foreground important evidence; do not give all experiments equal weight.
+- Core results: foreground important evidence; ensure the **majority** of experiments directly substantiate the core claims/contributions across key datasets, settings, and baselines rather than side curiosities or tangential "interesting" analyses `[ZLab: G.4]`.
 - Honesty: do not cherry-pick the best run, the best case, or the prettiest visualization. Mention error bars, fluctuations, parameter settings, and representative cases when relevant.
+- Failure cases `[ZLab: S.6]`: explicitly show failure cases — especially for VLM, VQA, and generation work — in the main text when space allows or in the Appendix, so readers see what the method actually does and where it breaks.
 - Analysis: explain why results happen, including comparable or worse results.
-- Limitations: state the method's capability boundary.
+- Limitations `[ZLab: S.7]`: explicitly state the method's capability boundary and limitations.
 
 Flag these failure modes immediately:
 
@@ -96,18 +97,19 @@ Use representative examples rather than only the best cases. Add statistics when
 
 ## Conclusion section standards
 
-Distinguish the conclusion from the abstract:
+Consider titling the closing section **Conclusion and Discussion** `[ZLab: S.10]` to encourage substantive synthesis beyond a recap. Distinguish the conclusion from the abstract:
 
 - The abstract introduces motivation, method idea, and headline result before the reader sees the paper.
-- The conclusion states findings after all experiments and analysis have verified them.
+- The conclusion **transcends the abstract** `[ZLab: S.10]`: it may briefly echo key verified results, but must add implications, interpretation, or forward-looking discussion absent from the abstract rather than rephrasing it.
 
 A good conclusion should:
 
 1. summarize the work and the specific problem solved;
 2. state the verified main findings;
 3. describe the effect or performance level without exaggeration;
-4. mention limitations or capability boundaries;
-5. indicate future work.
+4. add implications or interpretive perspective beyond the abstract `[ZLab: S.10]`;
+5. mention limitations or capability boundaries explicitly `[ZLab: S.7]`;
+6. indicate future work.
 
 Avoid repeating the introduction or restating all numerical results.
 
@@ -153,7 +155,7 @@ Check references for completeness and format before submission:
 - correct author spelling;
 - no missing year, venue, volume, issue, pages, DOI, or arXiv identifiers when required.
 
-Treat reference quality as part of the paper's professionalism.
+Treat reference quality as part of the paper's professionalism. For detailed BibTeX formatting, existence verification, `\citet`/`\citep` tests, chronological ordering, and link colors (`[ZLab: C.1–C.10]`), see `10-terminology-symbols-figures-references.md`.
 
 ## Revision timeline guidance
 
@@ -194,3 +196,5 @@ When writing a section for the user, explicitly preserve the problem-centered lo
 - Full cleaned classroom transcript (Chinese, slide outline + proofread lecture): `references/lectures/lecture-05-experiments-conclusion-references.md`
 - Course-wide compact rules: `references/quick-reference.md`
 - All lectures with official video/slides links: `references/lecture-index.md`
+- ZLab synthesis and tensions (T1–T6): [19-zlab-synthesis-and-tensions.md](./19-zlab-synthesis-and-tensions.md)
+- ZLab Writing Guide source copy (Chinese): [writing-guide-cn.md](../zlab-guides/writing-guide-cn.md)

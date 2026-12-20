@@ -25,9 +25,12 @@ permissions; evidence readiness alone does not grant rendering authority:
 1. **Figure design** (what to draw, why, how it is organized) follows from the
    paper's actual source code, experiments, and results. An agent that has
    read the project is well positioned to do this well, and should.
-2. **Figure rendering** (producing the actual image file — an AI-generated
-   illustration, a hand-plotted chart PNG, anything an `\includegraphics` call
-   would point to) is the paper author's decision. An agent must not do this
+2. **Figure rendering** (producing the actual image file — a vector PDF
+   plot/diagram, an AI-generated raster fragment, or anything an
+   `\includegraphics` call would point to; prefer vector `.pdf` for all plots
+   and diagrams per `[ZLab: FG.10]`, reserving PNG/JPG for photos and
+   generation samples) is the paper author's decision. An agent must not do
+   this
    on its own initiative just because the design is finished and the data is
    ready, and must not treat a standing "keep working" instruction as
    blanket authorization to start rendering artifacts it was not explicitly
@@ -44,17 +47,33 @@ and the manuscript's prose must already be complete and internally consistent
 — finishing the *text* around a figure does not require the figure itself to
 exist yet.
 
-**Tool choice matters, and is not neutral.** Favor whatever tool keeps every
-element of a figure as an independently re-editable, decomposable object —
-so a single module can be redrawn, recolored, or relabeled on its own,
-across dozens of iterations, without rebuilding the whole figure. A
-real advisor's explicit, repeated instruction on a real submission (see
-Provenance) named PowerPoint specifically for this reason, over Illustrator
-or Figma, whose typical export habits produce more "finished," harder to
-decompose artwork. Treat PowerPoint as the default recommendation for this
-reason — but confirm against the user's own advisor or venue convention
-before treating a specific tool choice as universal; the generalizable
-requirement is modular re-editability, not the specific application name.
+**Tool choice matters, and is not neutral (T5: Dual-Track Vector Figure Workflow `[ZLab: FG.10]`).**
+Favor workflows that produce **crisp vector PDFs** and keep every element
+independently re-editable across iterations without rebuilding the whole
+figure. The earlier advisor session (see Provenance) favored PowerPoint over
+Illustrator/Figma for modular manual edits; ZLab's Figure Guide expands this
+into a **Dual-Track Vector Figure Workflow** (always keeping the author-approval
+rendering gate above):
+
+- **Track A — Data plots (`matplotlib` → vector `.pdf` `[ZLab: FG.5]`, `[ZLab: FG.10]`):**
+  embed editable sans-serif fonts (`pdf.fonttype: 42`, Arial/Helvetica), use
+  curated colors (`#483e8c`, `#1b76d2`, `#dc8969`), landscape aspect ratio
+  (wider than tall), pure rectangular bars (no rounded corners), faint dashed
+  gridlines, manually chosen clean Y-axis ticks (never auto ticks like `30.3,
+  71.1, 96.9`), blue-orange heatmaps (never red-green), and export with
+  `bbox_inches='tight'`.
+- **Track B — Diagrams and architecture figures (`[ZLab: FG.10]`):** build via
+  **HTML/CSS or Python → Chrome Print-to-PDF (true vector, never HTML→PNG→PDF)
+  + `pdfcrop`**, storing the editable source beside the PDF — generate **3–4
+  layout options side by side** on one HTML page to pick from rather than
+  tweaking one draft incrementally, and pass the anti-AI-HTML-style checklist
+  in Phase 2 Step 2. Alternatively, use **PowerPoint or Keynote → vector PDF**
+  when heavy manual dragging is faster. **Never use Google Slides**, never
+  ship PNG/JPG for plots or diagrams, and never ship single-pass text-to-image
+  output as final art.
+
+Confirm tool choice against your advisor or venue convention, and treat
+modular re-editability plus vector PDF output as the invariant requirement.
 
 **A framework/method figure carries no result numbers and no un-worked
 formula blocks — and the two halves of this rule have different sourcing.**
@@ -72,10 +91,12 @@ a score column is read, or a `0/1` toy matrix cell showing a label
 convention) — the CCGS worked example above uses exactly this kind of
 illustrative number, and Lecture 8's own "real data throughout" principle
 (below) is the reason why that is fine even though reported results and
-raw formulas are not. The line is between "a real reported result or a
-literal equation" (never in a framework figure) and "a toy number or a
-formula's visible effect on real data" (fine, and often necessary for
-self-sufficiency).
+raw formulas are not. *Wanda*'s Figure 1 (`[ZLab: FG.4]`) illustrates this
+cleanly: it contrasts old vs. proposed pruning with concrete *illustrative*
+weight/activation numbers, not reported benchmark accuracy scores. The line is
+between "a real reported result or a literal equation" (never in a framework
+figure) and "a toy number or a formula's visible effect on real data" (fine,
+and often necessary for self-sufficiency).
 
 ## What the course actually grounds
 
@@ -102,10 +123,11 @@ Verified directly against the Lecture 6/7/8/10 transcripts (2026-07-13 audit):
   (Lecture 6).
 - **Not grounded / not present at all**: the course never uses the word
   "caption" and gives no guidance on caption length. Caption-length judgment
-  calls (see `13-review-feedback-evidence-contract.md` and
-  `10-terminology-symbols-figures-references.md` item 4) rest on the
-  complementary-not-redundant principle above, extended by ordinary
-  reviewer-readability sense, not on a specific course rule.
+  calls now default to ZLab's detailed self-contained standard (**T4**,
+  `[ZLab: FG.7]`, below), with concise 2-clause captions kept only as a narrow
+  venue-capped exception — both are external editorial guidelines, not
+  transcribed Yu Jing lecture rules. The ZLab Figure Guide (`[ZLab: FG.1–FG.10]`,
+  linked under Deep dive) is likewise external to Yu Jing's 2022 course.
 - **Not grounded**: the course states no fixed required *count* of figures for
   a top-tier submission, and no literal statement that rendering must be
   100% manual. The author-approval boundary in this playbook is a
@@ -183,13 +205,15 @@ session does):
   DualVD, CogTree, DAM) version by version — *is*, structurally, exactly
   the practice of studying real references the session recommends. The
   session names the mechanism the course only demonstrates.
-- *Dense, tightly-packed layout over generous whitespace (tell #6).* No
-  V-stage problem in lecture 7 is described in exactly these words. The
+- *Spacing discipline: neither too loose nor too crowded (tell #6, `[ZLab: FG.4]`).*
+  No V-stage problem in lecture 7 is described in exactly these words. The
   closest match is V1's diagnosis — sparse content, unclear boundaries, a
   small amount of text with a lot of surrounding unused space, criticized
-  as failing to communicate — which is compatible with, but not the same
-  claim as, "top-venue figures pack space tightly." Treat this tell as
-  session-sourced, course-compatible, not course-quoted.
+  as failing to communicate. ZLab `[ZLab: FG.4]` sharpens this into a balanced
+  rule: keep box-to-arrow gaps tight so arrows span the space between boxes
+  and text fits its container closely (not floating far from all four edges),
+  without turning the diagram into a wall of cramped clutter. Treat this as
+  session- and ZLab-sourced, course-compatible, not course-quoted.
 - *The two-tier test (layperson appeal + expert legibility).* No V-stage
   problem or checklist item names two separate audiences explicitly. But
   the V4-V6 trajectory (color consistency → typography consistency →
@@ -207,7 +231,11 @@ recorded in 2022):
 - The six-plus-one AI-tell checklist, as an AI-detection framework
   specifically (tells 2, 3, 4, 5 have no course-diagnosed parallel at all —
   only tells 1 and, loosely, 6 do, per above).
-- The PowerPoint-over-Illustrator/Figma tool mandate.
+- The earlier advisor session's PowerPoint-over-Illustrator/Figma tool
+  preference (now generalized into **T5**'s Dual-Track Vector Figure Workflow
+  `[ZLab: FG.10]`: code/HTML/Python → Chrome Print-to-PDF or `matplotlib` PDF,
+  plus PowerPoint/Keynote → PDF when manual layout dominates; never Google
+  Slides).
 - The fragments-yes/whole-figure-no AI-material line and its "one rat
   dropping ruins the pot" framing.
 - The two AI-prompt optimization techniques (module-by-module generation;
@@ -251,7 +279,13 @@ logs, and results:
   real tensor/variable shapes, real metric values, real dataset names. Never
   invent a number or a component that is not in the project.
 
-### Step 2: Pick a layout archetype
+### Step 2: Apply Two-Tier Visual Hierarchy (T3) and pick a layout archetype
+
+**T3 — Reconciling full-detail pipelines (e.g., *MuKEA*) with *MoCo*/*Wanda* simplicity (`[ZLab: FG.4]`).** Do not cram every engineering component, legend, and multi-row arrow crossing into one figure:
+
+- **Tier 1 — Core-idea / motivation figure (typically Figure 1):** use *MoCo*-level visual simplicity or a *Wanda*-style side-by-side contrast with concrete illustrative numbers so a reader grasps the core idea immediately.
+- **Tier 2 — Method / framework figure:** spotlight only the **novel steps** and key data flow (matching Method section headings per Lecture 7 / *ET-BERT* consistency, never dumping routine boilerplate!). Push full engineering pipelines, auxiliary losses, and secondary components to a later detail figure or the Appendix.
+- **Concrete content & generation samples (`[ZLab: FG.3]`):** include real dataset samples, environment screenshots, or model outputs — and for vision-generation work, always show generation samples alongside quantitative tables/plots. For compact algorithmic cores, consider concise pseudocode or real PyTorch code (cf. *Wanda*, Playbook 04).
 
 Choose one (or a stated combination) of these archetypes and justify the
 choice in one sentence:
@@ -279,19 +313,30 @@ For each zone, specify:
 - **Key text labels**: short (1-4 word) labels only, taken from the paper's
   own terminology. Do not invent labels the manuscript does not use.
 
-### Step 4: Assign color semantics
+### Step 4: Assign color semantics and diagram styling (`[ZLab: FG.4]`, `[ZLab: FG.5]`)
 
-Keep one consistent palette across every figure in the paper (per the
-figure-text-consistency checklist item from Lecture 8):
+For **diagrams (`[ZLab: FG.4]`)**, keep default text, borders, and arrows
+**pure black** (thin sharp arrows, thin black box borders, no bold body text
+inside boxes except rare emphasis). Gray is allowed only for secondary
+elements — never as the darkest ink in the figure (otherwise it looks like a
+webpage, not a paper). Prefer background color blocks with white gaps instead
+of noisy divider lines (*Vero* style), or consider crisp **dark-background +
+white-text** blocks (*DyT* style). Keep one consistent palette across every
+figure in the paper (per Lecture 8's figure-text-consistency checklist):
 
-| Color | Meaning |
+| Color | Meaning (when semantic accents are needed) |
 |---|---|
-| Azure blue | input data, tokens, features, representations |
-| Slate grey | backbone, neutral/model components |
-| Coral orange | loss, gradient, optimization, reward, uncertainty |
+| Azure blue (`#1b76d2` plot accent) | input data, tokens, features, representations |
+| Slate grey (secondary only, never darkest) | backbone, neutral/model components |
+| Coral orange (`#dc8969` plot accent) | loss, gradient, optimization, reward, uncertainty |
 | Mint green | prediction, output, evaluation result |
-| Soft purple | memory, retrieval, knowledge base, tool use |
+| Soft purple (`#483e8c` plot accent) | memory, retrieval, knowledge base, tool use |
 | Pale yellow | attention, selection, highlighted intermediate state |
+
+For **data plots (`[ZLab: FG.5]`)**, start from ZLab's curated palette
+(`#483e8c`, `#1b76d2`, `#dc8969`), landscape aspect ratio, pure rectangular
+bars, faint dashed gridlines, manually set clean Y-axis ticks, and blue-orange
+heatmaps (avoid red-green for color-vision accessibility).
 
 ### Step 5: Specify connections
 
@@ -324,11 +369,13 @@ Record the figure as a self-contained schema block:
 - Status: placeholder | schema-ready | rendered
 ```
 
-The `Manuscript anchor` caption must already follow the caption-length
-discipline in `13-review-feedback-evidence-contract.md` and
-`10-terminology-symbols-figures-references.md` — short, factual, and
-complementary to nearby body prose, not a restatement of the schema block
-above.
+The `Manuscript anchor` caption must follow **T4** (`[ZLab: FG.7]` default,
+see "Caption detail and figure self-sufficiency" below): detailed and
+self-contained (never 0.5–1 line for core figures), set in `footnotesize` (or
+at least `small` unless the venue overrides), and placed below the figure.
+Use a concise 2-clause caption only in the narrow venue-capped exception
+where the figure pixels alone encode 100% of labels, examples, and
+conventions.
 
 ### What Phase 1 authorizes in the .tex draft
 
@@ -342,7 +389,7 @@ without waiting on rendering:
 \fbox{\parbox[c][2.1cm][c]{0.92\columnwidth}{\centering
 \textbf{[Placeholder: Figure N --- <short name>]}\\[3pt]
 \small <one compact line describing what the eventual image will show>}}
-\caption{<the short, final caption from the schema entry>}
+\caption{<the detailed, self-contained draft caption from the schema entry (T4 default [ZLab: FG.7])>}
 \label{fig:...}
 \end{figure}
 ```
@@ -434,13 +481,56 @@ Do not proceed to Step 2 with zero references found — if nothing
 domain-and-type-matched exists, say so explicitly and treat the figure as a
 harder, more original design problem, not a shortcut to skip sourcing.
 
-### Step 2: Hand-adapt, don't regenerate
+### Step 2: Hand-adapt with the Dual-Track Vector Figure Workflow (T5 `[ZLab: FG.10]`)
 
 Using sourced references for structural inspiration, the author or an agent
-explicitly asked to render that specific figure produces editable artwork.
-Use a tool that keeps elements independently re-editable where practical
-(see "Core rule"). Without that per-figure request, the agent stays advisory
-and text-based:
+explicitly asked to render that specific figure produces **vector PDF**
+artwork (`pdfcrop` for diagrams, `bbox_inches='tight'` for `matplotlib`).
+Follow the Dual-Track workflow from "Core rule":
+
+- **Track A (`matplotlib` → vector `.pdf` `[ZLab: FG.5]`, `[ZLab: FG.10]`):**
+  `pdf.fonttype: 42`, Arial/Helvetica, `#483e8c`/`#1b76d2`/`#dc8969`, landscape
+  aspect ratio, pure rectangular bars, faint dashed grid, manual clean ticks,
+  blue-orange heatmap, `bbox_inches='tight'`.
+- **Track B (HTML/CSS or Python → Chrome Print-to-PDF vector + `pdfcrop`, OR
+  PowerPoint/Keynote → vector PDF `[ZLab: FG.10]`):** never Google Slides,
+  never HTML→PNG→PDF, never PNG/JPG for plots or diagrams, and never ship a
+  single-pass text-to-image figure as final art. When using HTML/CSS, have the
+  agent render **3–4 layout candidates side by side** on one page so you pick
+  the best layout rather than polishing one weak layout iteratively. Keep the
+  source file alongside the PDF, and consider **Dropbox–Overleaf sync** so
+  regenerated local PDFs update automatically.
+
+**Typography, diagram hygiene, layout, and visual rhythm (`[ZLab: FG.2]`,
+`[ZLab: FG.4]`, `[ZLab: FG.8–FG.9]`):**
+
+- **Font (`[ZLab: FG.2]`):** use **Arial or Helvetica** across every diagram,
+  axis, tick, and legend (avoid serif Times New Roman). Verify at **100% zoom
+  in the compiled PDF** that in-figure text is roughly **caption-sized**
+  (slightly larger is fine; much smaller is unreadable).
+- **Anti-AI-HTML-style checklist (`[ZLab: FG.10]`):** reject HTML/diagram
+  outputs with all-caps labels, bold text everywhere, gray as the darkest ink,
+  drop shadows, gray curved arrows, or gray divider lines.
+- **Tight geometry and closed containers (`[ZLab: FG.4]`):** keep box-to-arrow
+  gaps tight so arrows span the gap; size text to fit its box (never floating
+  far from all four edges); keep large colored boxes (e.g., prompt boxes)
+  **closed on all four sides**, including every segment of a multi-page box.
+- **Placement and symmetry (`[ZLab: FG.8]`):** core-message figures span
+  **full width** (one concept per row — never crowd an unrelated ablation beside
+  a core figure). Place every figure/table **≤ half a page** from its text
+  reference (Fig. 1/2 may float earlier for framing) and **cite every figure
+  and table at least once**. Pair minor ablations/side plots 2-up (or use
+  `wrapfigure` when a single narrow plot won't fill a row). Keep the **center
+  gap** of 2-up figures aligned near the page center (compensating for left
+  y-axis ticks/labels) and **vertically align** tops, visual weight, and `(a)`/`(b)`
+  caption first lines.
+- **Variety and rhythm (`[ZLab: FG.9]`):** mix line plots, bar charts,
+  heatmaps, diagrams, and qualitative samples; interleave figures and tables
+  rather than clustering all tables together; **avoid two consecutive text-only
+  pages** (cf. *Cambrian-1*).
+
+Without a per-figure rendering request, the agent stays advisory and
+text-based:
 
 - Point out which reference's layout best fits the schema's zone count and
   connection grammar, and why.
@@ -534,20 +624,18 @@ Provenance):
    down to only what a figure-reader needs) is one of the harder tells to
    miss once you know to look for it — a human laying out a figure
    deliberately drops symbols that don't earn their place visually.
-5. **A font with no visible manual touch.** An untouched default (often
-   Times New Roman straight from a generation tool) reads as unprocessed;
-   deliberately choosing and manually kerning/sizing a normal commercial
-   font signals a human pass happened. (The specific substitute font a
-   given advisor prefers is a lab/venue convention to confirm locally, not
-   a universal rule — the generalizable signal is "was this deliberately
-   chosen and adjusted," not the specific font name.)
-6. **Too much whitespace, loose layout, unclear communication.** This is the
-   one most likely to surprise someone coming from general UI/slide design
-   instincts: top-venue figures pack space tightly — dense with real
-   content, not airy with breathing room. A module box with a lot of empty
-   interior space is a tell, not a feature; this is the same density
-   instinct behind "Caption-minimalism and figure self-sufficiency" below —
-   both point at the same underlying standard, not two separate opinions.
+5. **A font with no visible manual touch (`[ZLab: FG.2]`).** An untouched
+   default (often serif Times New Roman straight from a generation tool) reads
+   as unprocessed. Use **Arial or Helvetica** across all diagrams, plots, axes,
+   and legends, sized close to **caption text** (verified at **100% zoom in
+   the compiled PDF**, never tiny unreadable ticks).
+6. **Poorly calibrated spacing — too loose or too crowded (`[ZLab: FG.4]`).**
+   Sparse module boxes with huge empty interiors or tiny arrows floating inside
+   wide gaps read as uncrafted, while crammed multi-row pipelines with crossed
+   arrows fail clarity. Keep box-to-arrow spacing tight so arrows fill the gap
+   and text fits its container closely, while enforcing **T3's Two-Tier Visual
+   Hierarchy** (simple core idea in Fig. 1; detailed engineering pipelines in
+   secondary figures or Appendix).
 7. **Duplicated or overlapping text in repeated structural elements.** If
    the same module type (e.g. an attention block, a residual layer) appears
    more than once, check that each instance's label renders once, cleanly,
@@ -562,42 +650,46 @@ Provenance):
 Any of these present → the figure needs another hand-adaptation pass against
 the reference figures, not a re-prompt.
 
-## Caption-minimalism and figure self-sufficiency
+## Caption detail and figure self-sufficiency (T4 default: `[ZLab: FG.7]`)
 
-A figure and caption should convey the main message together: principal
-inputs/outputs, module boundaries, relevant flow, and the claimed distinction.
+**T4 — Reconciling detailed self-contained captions with 2-clause minimalism.**
+Default to **Zhuang Liu's detailed self-contained caption (`[ZLab: FG.7]`)** for
+every core figure and table:
+
+- **Never write a 0.5–1 line caption** for an important figure or table. State
+  what is plotted/shown, the setup, color/symbol/bolding conventions, and the
+  single takeaway the reader should retain (supporting `[ZLab: FG.1]`'s skim
+  path and Playbook 16).
+- **Size and placement:** set captions 1–2 sizes below body text (e.g.,
+  `\captionsetup{font=footnotesize}`, or at least `font=small` unless the
+  venue overrides) so a reader immediately separates captions from prose.
+  Place **both figure and table captions below** unless the target venue
+  requires table captions above.
+- **Manual spacing:** inspect and tune the gap between figure and caption and
+  between caption and body prose so it is neither cramped nor gaping.
+- Re-check caption grammar and typos after every last-minute edit
+  (`[ZLab: L.3]`).
+
 The course supports using a concrete example and linking figure modules to prose
-for what cannot be explained visually (Lecture 7). It does not set a caption
-length or require complete pipeline reconstruction from an image. These are
-editorial application guidelines rather than literal slide mandates.
+for what cannot be explained visually (Lecture 7); it sets no caption length.
+Never hide illegible or misleading figure content in prose, and never draw
+unmeasured effects as measured outcomes.
 
-A concise caption orients the reader and supplies necessary definitions,
-assumptions, conventions and evidence status. Avoid needless duplication, but
-include information essential to interpretation. Linked Method prose supplies
-implementation and reproducibility details. Never hide illegible or misleading
-figure content in prose, and never draw unmeasured effects as measured outcomes.
-
-**Worked example** (external to Yu Jing's course): Li, Weng, Sun & Li, *"Learning to Locate Visual
-Answer in Video Corpus Using Question"* (ICASSP 2023), Figure 2. Its full
-caption is two clauses: "Overview of the proposed cross-modal contrastive
-global-span (CCGS) method, where the modules in the same color represent
-they share the same parameters." Nothing else. And yet the figure alone —
-not the caption, not even the surrounding prose — shows: a real question
-("How to get immediate relief in gum pain?"), real positive and negative
-video/subtitle samples with real timestamps, the exact feature-extraction
-backbones used (I3D for video, a PLM for text) with the actual module names
-from the paper's own equations (Context Query Attention, Conv1D, Dropout,
-Embedding Split Linear Layer), and a fully worked example of the global-span
-matrix itself with real cell values and the actual ground-truth label
-convention. This example illustrates information-rich design, not a universal demand to
-replace the Method section. Other contribution types may need different detail.
+**Narrow venue-capped exception — 2-clause minimalism** (external to Yu Jing's
+course): Li, Weng, Sun & Li, *"Learning to Locate Visual Answer in Video Corpus
+Using Question"* (ICASSP 2023), Figure 2 uses a two-clause caption: *"Overview
+of the proposed cross-modal contrastive global-span (CCGS) method, where the
+modules in the same color represent they share the same parameters."* That works
+**only** under extreme space pressure *when the figure pixels alone encode 100%
+of labels, real examples, timestamps, module names, and conventions* — treat it
+as the narrow exception, not the default.
 
 **Self-sufficiency test** (apply before calling a figure done): can a suitable
 reader recover the main message and relevant structure from the figure plus its
-caption, with clear links to Method detail? Repair unclear visual structure in
-the figure; add necessary caption definitions or qualifications where appropriate.
-Do not impose a one-to-two-sentence limit, require every implementation detail in
-pixels, or use prose to conceal a misleading or illegible drawing.
+detailed caption (`[ZLab: FG.7]`) — and ideally from the figure alone
+(`[ZLab: FG.1]`) — with clear links to Method detail? Repair unclear visual
+structure in the figure; keep definitions, conventions, and the core takeaway
+explicit in the caption.
 
 **The two-tier test** (a second, complementary check, verified live in a
 real advisor session — see Provenance): a genuinely good figure clears two
@@ -656,10 +748,9 @@ beginner-oriented hand-drawing walkthrough covering, at minimum:
 3. The layout archetype, zones, color mapping, and connection grammar
    (Phase 1, Steps 2-5 — cross-reference the schema entry rather than
    duplicating it)
-4. The exact draft caption, including necessary definitions, assumptions and evidence status
-5. Which real drawing tool the author will use (see the tool-choice note
-   under "Core rule"), and which sourced reference is the starting template
-6. The AI-tell checklist above, to be re-run once a draft exists
+4. The exact draft caption — detailed and self-contained by default (`[ZLab: FG.7]`, never 0.5–1 line for core figures; `footnotesize`, placed below unless venue overrides)
+5. Which Dual-Track vector tool the author will use (`[ZLab: FG.10]`: `matplotlib` PDF, HTML/CSS or Python → Chrome Print-to-PDF + `pdfcrop`, or PowerPoint/Keynote → PDF; never Google Slides), and which sourced reference is the starting template
+6. The AI-tell checklist plus Anti-AI-HTML-style checklist (`[ZLab: FG.10]`) and typography/layout checks (`[ZLab: FG.2]`, `[ZLab: FG.4]`, `[ZLab: FG.8–FG.9]`), to be re-run once a draft exists
 7. The two-tier test above (layperson appeal + expert legibility), to be
    re-run once a draft exists
 
@@ -678,17 +769,24 @@ themselves or a labmate.
 - Companion playbooks: `06-motivation-figure.md`, `07-framework-figure-overview.md`,
   `08-framework-figure-extension.md` (figure content/logic),
   `13-review-feedback-evidence-contract.md` (evidence cards, rendering-authority
-  enforcement, caption-length discipline).
+  enforcement, caption evidence contracts; caption-length discipline now defaults
+  to **T4** / `[ZLab: FG.7]` above).
 - Course-wide compact rules: `references/quick-reference.md`
-- **External sources for this playbook's non-course content** (both added by
+- ZLab synthesis and tensions (T1–T6): [19-zlab-synthesis-and-tensions.md](./19-zlab-synthesis-and-tensions.md)
+- ZLab Figure & Table Guide source copy (Chinese, `FG.1–FG.10`): [figure-guide-cn.md](../zlab-guides/figure-guide-cn.md)
+- **External sources for this playbook's non-course content** (added by
   explicit user request, not derived from Yu Jing's course): (1) Li, Weng,
   Sun & Li, *"Learning to Locate Visual Answer in Video Corpus Using
-  Question"* (ICASSP 2023) Figure 2 — the caption-minimalism worked example.
+  Question"* (ICASSP 2023) Figure 2 — now scoped as the **T4** narrow
+  venue-capped 2-clause caption exception.
   (2) A real advisor's live working session on a real video-retrieval paper
-  submission, covering figure-quality philosophy, the PowerPoint tool
-  mandate, the six-plus-one AI-tell checklist, the AI-material line, the
-  Google Lens sourcing method, the two prompt-optimization techniques, the
-  two-tier test, and the "no metrics/formulas in a framework figure" rule.
+  submission, covering figure-quality philosophy, editable tooling preference
+  (now generalized into **T5**), the six-plus-one AI-tell checklist, the
+  AI-material line, the Google Lens sourcing method, the two prompt-optimization
+  techniques, the two-tier test, and the "no metrics/formulas in a framework
+  figure" rule. (3) Zhuang Liu Lab's Figure Guide (`FG.1–FG.10`), providing
+  the **T3–T5** harmonization defaults (Two-Tier Visual Hierarchy, detailed
+  captions, Dual-Track Vector Figure Workflow, font/palette/layout rhythm).
   The specific
   duplicated-text rendering defect in the AI-tell checklist (tell 7) was
   independently found in this skill's own case-review process on a real

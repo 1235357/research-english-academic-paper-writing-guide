@@ -286,10 +286,16 @@ plainly which sections were left untouched and why.
 
 ## 4. What NOT to do
 
-- **Do not scrub a word blacklist.** Removing `Moreover` / `Furthermore` /
-  `delve` / `showcase` is cargo-cult correction: §1.1's measured case scored
-  100% while containing almost none of these words, and that single observation cannot isolate which classifier signals
-  mattered. Edit wording for precision and readability, not a blacklist.
+- **Do not scrub a word blacklist to game a detector.** §1.1's measured case
+  scored 100% while containing almost no typical clichés, and that single
+  observation cannot isolate which classifier signals mattered. Independently
+  of any detector, **do** trim cliché filler and AI-style punctuation for
+  **genuine human readability**: avoid overusing `which`/`that`/`and`/`-ing`
+  chains (`[ZLab: L.4]`), replace vague AI-flavored words such as `delve` or
+  `underscore` with plain concrete verbs (`[ZLab: L.6]`), and remove excessive
+  or AI-inserted em-dashes `---`/`--` (`[ZLab: F.2]`). Make those edits only
+  where they sharpen prose for human readers — never as a detector-evasion
+  checklist.
 - **Do not inject errors or awkwardness to "look human."** It lowers
   quality, and a reviewer notices long before any detector runs.
 - **Do not add hedges purely to raise perplexity.** Playbook 09, and most
@@ -307,7 +313,29 @@ plainly which sections were left untouched and why.
 
 ---
 
-## 5. Integration with the rest of this skill
+## 5. Disciplined LLM collaboration (`[ZLab: LLM.1–LLM.4]`)
+
+Using LLMs or coding agents effectively while preserving authorship and
+venue compliance requires four guardrails:
+
+- **`[ZLab: LLM.1]` Suggest minimally; do not auto-overwrite.** Ask the model
+  or coding agent to propose edits rather than silently rewriting your prose
+  (e.g., *"Please propose revision suggestions minimally/only when very
+  necessary"*), and decide yourself what to adopt.
+- **`[ZLab: LLM.2]` Check venue LLM policy before submitting.** Rules vary
+  across conferences and even tracks within the same conference; some require
+  explicit disclosure of how LLMs were used.
+- **`[ZLab: LLM.3]` Audit the entire `.tex` + PDF project.** Open a coding
+  agent inside the paper directory so it inspects source `.tex` and compiled
+  PDF together for typos, grammar, cross-file inconsistencies, and guideline
+  compliance.
+- **`[ZLab: LLM.4]` Use multiple strong models in fresh sessions.** Different
+  runs and models surface different blind spots; execute repeated audits in
+  **fresh sessions** rather than one long chat. This directly powers the EGM
+  3-Goldfish Cold-Read Acceptance Gate — see
+  [20-egm-cold-read-acceptance-gate.md](./20-egm-cold-read-acceptance-gate.md).
+
+## 6. Integration with the rest of this skill
 
 | Playbook | Relationship |
 |---|---|
@@ -318,7 +346,7 @@ plainly which sections were left untouched and why.
 | 13 review/evidence contract | R1 is the evidence contract applied to detector pressure specifically: a score never overrides it. |
 | 18 submission-sprint discipline | R6 and R7 are 18's frozen-baseline and last-in-sequence rules, restated for the rhythm pass specifically. |
 
-## 6. Honest limits of this playbook
+## 7. Honest limits of this playbook
 
 - **§1.1's "measured case" is one manuscript, n = 1**, reported by the user
   and not independently re-run by this skill's author. The original files
@@ -353,3 +381,4 @@ plainly which sections were left untouched and why.
 - [AI Detection Tools Falsely Accuse International Students of Cheating — The Markup](https://themarkup.org/machine-learning/2023/08/14/ai-detection-tools-falsely-accuse-international-students-of-cheating)
 - Giray, ["The Problem with False Positives: AI Detection Unfairly Accuses Scholars of AI Plagiarism,"](https://doi.org/10.1080/0361526X.2024.2433256) *The Serials Librarian* 85(5–6), 2024 — a commentary/synthesis piece, not new empirical data; cite as context, not as an independent measurement
 - [Guidance on AI Detection, and Why We're Disabling Turnitin's AI Detector — Vanderbilt University](https://www.vanderbilt.edu/brightspace/2023/08/16/guidance-on-ai-detection-and-why-were-disabling-turnitins-ai-detector/) — August 2023, primary source for the institutional-response claim
+- ZLab synthesis ([19-zlab-synthesis-and-tensions.md](./19-zlab-synthesis-and-tensions.md)), Writing Guide ([writing-guide-cn.md](../zlab-guides/writing-guide-cn.md)), and EGM cold-read gate ([20-egm-cold-read-acceptance-gate.md](./20-egm-cold-read-acceptance-gate.md))

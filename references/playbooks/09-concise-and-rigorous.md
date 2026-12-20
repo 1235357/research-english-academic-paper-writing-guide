@@ -55,6 +55,21 @@ When working on academic writing, run two passes before producing the final answ
 4. Check that figure text, captions, table captions, body text, method names, variables, and metrics are semantically identical.
 5. Stress-test the writing from the reviewer's perspective: if a reviewer has one hour before the deadline, no sentence, formula, or figure should require guesswork.
 
+### ZLab language-precision rules (`[ZLab: L.1–L.10]`)
+
+Apply these concrete checks alongside Passes 1 and 2 (for readability and rigor, never to game a detector score — see Playbook 17):
+
+- **`[ZLab: L.1]` Cut filler words** wherever meaning survives: `"xx is a method that does ..."` → `"xx does ..."`, `"in order to"` → `"to"`.
+- **`[ZLab: L.2]` Avoid self-praising adjectives** (`novel`, `critical`, `great`) for your own contribution; use measured terms such as `new` or `comprehensive` only when earned.
+- **`[ZLab: L.3]` Zero grammar, spelling, or typo errors — including captions.** Captions often undergo last-minute edits; re-check them after every edit with Grammarly plus a full-project LLM audit.
+- **`[ZLab: L.4]` Mix sentence lengths; avoid clause chains.** Do not overuse `which`, `that`, `and`, or trailing `-ing` participles (`highlighting`, `demonstrating`); start a new sentence instead.
+- **`[ZLab: L.5]` Cite or drop broad consensus claims.** Never assert `commonly assumed` or `widely believed` without a supporting citation; either cite the establishing paper or rephrase.
+- **`[ZLab: L.6]` Avoid AI-cliché filler** such as `delve` and `underscore`; prefer plain, concrete verbs (for clear human prose, not detector evasion — Playbook 17 §4).
+- **`[ZLab: L.7]` Keep one tense per section.** Use present tense consistently; Related Work may optionally use past tense (present tense is also acceptable).
+- **`[ZLab: L.8]` No contractions** (`isn't` → `is not`, `don't` → `do not`).
+- **`[ZLab: L.9]` Expand every acronym at first use** — never assume readers know it unless accompanied by a citation to the specific introducing work.
+- **`[ZLab: L.10]` Use `i.e.,` and `e.g.,` correctly.** `i.e.,` means "that is"; `e.g.,` means "for example." Never swap them; keep both periods and the trailing comma (e.g., `e.g., ImageNet`).
+
 ## Revision style
 
 When revising user text:
@@ -158,3 +173,5 @@ Assume the reviewer has one hour before the deadline. The draft must pass this t
 - Full cleaned classroom transcript (Chinese, slide outline + proofread lecture): `references/lectures/lecture-09-concise-and-rigorous.md`
 - Course-wide compact rules: `references/quick-reference.md`
 - All lectures with official video/slides links: `references/lecture-index.md`
+- ZLab synthesis and tensions (T1–T6): [19-zlab-synthesis-and-tensions.md](./19-zlab-synthesis-and-tensions.md)
+- ZLab Writing Guide source copy (Chinese): [writing-guide-cn.md](../zlab-guides/writing-guide-cn.md)

@@ -289,6 +289,47 @@ the reader visually right before the results tables — not a duplicate of
 the motivation figure, but a closer, more mechanism-level illustration that
 the results tables can then visibly reference.
 
+## LaTeX execution standard (T6: Kaiming He / MAE style `[ZLab: FG.6]`)
+
+Once a table earns its place under the taxonomy above, render it cleanly using
+ZLab's **Kaiming He / MAE** LaTeX rules (`[ZLab: FG.6]`):
+
+- **Zero vertical lines.** Remove every `|` from the tabular column spec.
+- **Generous row height** so rows breathe rather than crowding together.
+- **Equal-width numeric columns** with headers **centered directly above the numbers** (using the `x{N}` column type below).
+- **Bold ONLY the best result per column** — never bold an entire row, table header, or multiple runners-up (`[ZLab: F.3]`).
+- **Sentence-case headers and caption below** (unless the target venue mandates captions above; `[ZLab: F.4]`, `[ZLab: FG.7]`), 1-decimal precision where appropriate (`[ZLab: F.6]`), consistent math-mode formatting (`[ZLab: F.7]`), and detailed self-contained captions rather than 0.5–1 line stubs (`[ZLab: FG.7]`).
+
+```latex
+% Preamble macros (from MAE, arXiv:2111.06377)
+\usepackage{array}
+\newcolumntype{x}[1]{>{\centering\arraybackslash}p{#1pt}}
+
+\newlength\savewidth
+\newcommand\shline{\noalign{\global\savewidth\arrayrulewidth
+  \global\arrayrulewidth 1pt}\hline\noalign{\global\arrayrulewidth\savewidth}}
+
+\newcommand{\tablestyle}[2]{\setlength{\tabcolsep}{#1}%
+  \renewcommand{\arraystretch}{#2}\centering\footnotesize}
+
+% Example table
+\begin{table}[t]
+{\tablestyle{4pt}{1.1}
+\begin{tabular}{lx{54}x{54}x{54}}
+method & top-1 acc. (\%) & params (M) & FLOPs (G) \\
+\shline
+ResNet-50 & 76.1 & 25.6 & 4.1 \\
+ViT-B & 81.8 & 86.6 & 17.6 \\
+ours & \textbf{83.1} & 28.4 & 4.5 \\
+\shline
+\end{tabular}}
+\caption{Comparison with prior backbones on ImageNet-1K validation (224$\times$224 input, single-crop evaluation). \textbf{Bold} marks the best result per column. Metrics are reported to one decimal place (F.6) with zero vertical lines (FG.6).}
+\label{tab:imagenet_main}
+\end{table}
+```
+
+Side-by-side reference files: [good_table.tex](../zlab-guides/examples/good_table.tex) and [bad_table.tex](../zlab-guides/examples/bad_table.tex). Full figure/table guide: [figure-guide-cn.md](../zlab-guides/figure-guide-cn.md) and **T6** synthesis in [19-zlab-synthesis-and-tensions.md](./19-zlab-synthesis-and-tensions.md).
+
 ## Provenance
 
 Every claim in this playbook traces to one real advisor session (verbatim

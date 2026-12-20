@@ -24,6 +24,18 @@ all genres. Adapt to the actual contribution, evidence and venue; do not invent 
 method or positive result for a theory, dataset, systems or negative-result paper.
 The source itself uses universal language; apply it diagnostically rather than as a rigid mandate across every paper genre.
 
+## ZLab harmonization (T2 + structural discipline)
+
+These rules extend Lecture 3 with Zhuang Liu's Princeton Writing Guide without altering the core `problem -> method -> experiment` chain:
+
+- **Reader-first clarity and term cap (T2) `[ZLab: G.1]`.** Write for the reader, not yourself. Avoid jargon and newly coined terms unless *strictly* necessary; most strong papers introduce at most **one** new term (e.g., *Transformer*, *ResNet*).
+- **Explicit core contribution (T2) `[ZLab: G.2]`.** State the single most important contribution unmistakably in **2–3 crisp sentences** in both the Abstract and the Introduction, then restate or paraphrase it elsewhere. An end-of-Introduction bullet list is **optional** (if used, keep it to at most **3** short bullets) rather than a mandatory module catalog.
+- **Conflict-driven motivation `[ZLab: G.3]`.** Frame the Abstract and Introduction around an unavoidable conflict: existing methods fall short where it matters, two goals seem impossible to satisfy together, or a common belief contradicts evidence. Make one side yield before presenting your solution (cf. *ConvNeXt*, *DyT*, *Rethinking Pruning*).
+- **Single-point paragraphs `[ZLab: S.1]`.** Every paragraph should make one point that a reader can summarize in one sentence; otherwise split it.
+- **Paragraph length `[ZLab: S.2]`.** Target 5–8 lines in single-column format and at most ~14 lines in two-column format (excluding citations). Merge paragraphs shorter than 3 lines into neighboring paragraphs.
+- **Abstract length `[ZLab: S.3]`.** Keep the Abstract **< 18 lines** in single-column format; shorter is often better (e.g., *Dataset Bias* uses a 10-line abstract).
+- **No method-level details in Introduction `[ZLab: S.4]`.** Keep dataset versions, specific tool names, and hyperparameters out of the Introduction; move any statement that requires unintroduced background to Method or Experiments.
+
 ## Workflow
 
 1. **Reconstruct the paper story first.** Identify the real task, the field need, the core challenge, the specific solvable problem, the current-method limitations, the proposed method idea, the method steps, the evidence, and the field-level contribution.
@@ -51,7 +63,7 @@ The source itself uses universal language; apply it diagnostically rather than a
 
 6. **Explain method purpose before method details.** State the one-sentence top-level idea before modules. For each module or step, explain what it does, why it is needed, and which challenge or limitation it answers.
 
-7. **Lift contributions above method steps.** Contributions may be a new problem, new perspective, new framework, new method, new SOTA, new capability, new interpretability evidence, or new experimental proof. Do not treat SOTA alone as the main contribution unless the analysis supports the claim that the gain comes from solving the stated problem.
+7. **Lift contributions above method steps.** Contributions may be a new problem, new perspective, new framework, new method, new SOTA, new capability, new interpretability evidence, or new experimental proof. Do not treat SOTA alone as the main contribution unless the analysis supports the claim that the gain comes from solving the stated problem. State the core contribution explicitly in 2–3 sentences; if using bullets, keep them optional and at most 3 `[ZLab: G.2]`.
 
 ## Drafting guidance
 
@@ -198,7 +210,7 @@ Then describe the main components. For every component, state:
 
 #### Part 5: Contributions
 
-Do not repeat method details. Lift the method into field-level contributions:
+Do not repeat method details, and do not multiply coined names beyond the one-new-term discipline when existing terms suffice `[ZLab: G.1]`. Make the core contribution unmistakable in 2–3 crisp sentences (a bullet list is optional and, if included, should stay at ≤3 concise bullets) `[ZLab: G.2]`. Lift the method into field-level contributions:
 
 - new problem,
 - new perspective,
@@ -222,7 +234,7 @@ SOTA is not enough unless analysis supports the claim that the improvement comes
 - [ ] Does each highlight explain how it helps solve the problem?
 - [ ] Does the ending state effect and broader value?
 - [ ] Does it avoid overclaiming?
-- [ ] Is it concise and logically complete?
+- [ ] Is it concise (< 18 lines single-column `[ZLab: S.3]`), conflict-driven `[ZLab: G.3]`, and logically complete?
 
 ---
 
@@ -230,14 +242,17 @@ SOTA is not enough unless analysis supports the claim that the improvement comes
 
 - [ ] Is the background focused?
 - [ ] Is the field/task importance justified?
-- [ ] Is the task-level challenge explicit?
+- [ ] Is the task-level challenge framed as an unavoidable conflict `[ZLab: G.3]`?
 - [ ] Is the paper's research problem specific and solvable?
 - [ ] Are related methods classified by technical route?
 - [ ] Are representative works cited without exhaustive listing?
 - [ ] Are limitations described accurately and professionally?
 - [ ] Does the proposed method directly respond to the challenge?
 - [ ] Does every method step have a purpose?
-- [ ] Are contributions lifted beyond method steps?
+- [ ] Are new terms capped at what is strictly necessary (ideally ≤1 coined term) `[ZLab: G.1]`?
+- [ ] Is the core contribution stated cleanly in 2–3 sentences (optional ≤3 bullets) and lifted beyond method steps `[ZLab: G.2]`?
+- [ ] Are method-level details, dataset versions, tool names, and hyperparameters kept out of the Introduction `[ZLab: S.4]`?
+- [ ] Does every paragraph pass the one-sentence summary test `[ZLab: S.1]` and length target (5–8 lines single-col / ≤14 lines two-col; no <3-line stubs) `[ZLab: S.2]`?
 - [ ] Do experiments test the stated motivation, including contrary outcomes?
 - [ ] Does the whole paper form a problem-method-experiment loop?
 
@@ -317,3 +332,5 @@ We formulate the evidence-selection bottleneck in fact-based VQA and propose a m
 - Full cleaned classroom transcript (Chinese, slide outline + proofread lecture): `references/lectures/lecture-03-abstract-and-introduction.md`
 - Course-wide compact rules: `references/quick-reference.md`
 - All lectures with official video/slides links: `references/lecture-index.md`
+- ZLab synthesis and tensions (T1–T6): [19-zlab-synthesis-and-tensions.md](./19-zlab-synthesis-and-tensions.md)
+- ZLab Writing Guide source copy (Chinese): [writing-guide-cn.md](../zlab-guides/writing-guide-cn.md)

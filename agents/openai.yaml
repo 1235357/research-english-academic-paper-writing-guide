@@ -1,5 +1,5 @@
 interface:
   display_name: "Research and English Academic Paper Writing Guide"
-  short_description: "Course-grounded research planning and academic paper writing (v5.0.0)"
+  short_description: "Yu Jing + Princeton ZLab + EGM Cold-Read Gate (v6.0.0)"
   brand_color: "#1F4E79"
-  default_prompt: "Use $research-english-academic-paper-writing-guide to read the matching cleaned lecture transcript(s) in references/lectures/ first, then audit my research idea, paper section, figure, table, experiment, English prose, or literature review plan."
+  default_prompt: "Use $research-english-academic-paper-writing-guide to read the matching cleaned Yu Jing transcript(s) in references/lectures/ and Princeton ZLab guide section(s) in references/zlab-guides/ first, then audit or draft my research idea, paper section, figure, table, BibTeX, or release package—and run the EGM 3-Goldfish Cold-Read Gate before claiming readiness."

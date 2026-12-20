@@ -109,13 +109,26 @@ here rigorously measures the size of that anchoring effect. Design for the
 fast pass because it is real and load-bearing, not because it is the only
 pass that happens.
 
-## The skim self-test
+## The skim self-test (`[ZLab: FG.1]`)
+
+ZLab's overarching figure/table principle (`[ZLab: FG.1]`) states the bar even
+more sharply: **a strong paper lets a reader scan the key figures and tables
+and grasp the main claims and conclusions — at most glancing at captions, and
+ideally without even reading captions or body prose.** If a reader must read
+the body text to decode a core figure or table, the visual lacks clarity or
+context.
 
 Apply this whenever a draft, or a revision, is presented as close to done.
-Read *only* the title, the abstract, every figure with its caption, every
-table with its caption, and the section headers — skip every other sentence
-of prose, deliberately, the way the research above says a real first pass
-often does.
+First scan *only* the core figures and tables (`[ZLab: FG.1]`); then read
+*only* the title, the abstract, every figure with its caption, every table
+with its caption, and the section headers — skip every other sentence of
+prose, deliberately, the way the research above says a real first pass often
+does.
+
+To turn this from a self-check into an independent cold audit, run **Goldfish 1**
+of the EGM 3-Goldfish Cold-Read Acceptance Gate in
+[20-egm-cold-read-acceptance-gate.md](./20-egm-cold-read-acceptance-gate.md)
+(fresh session, no author context, skim-layer input first).
 
 Then answer, honestly, in this order:
 1. Does this convey what problem is being solved and why it matters, without
@@ -181,6 +194,10 @@ changes, since any one of those changing can flip the answer to the
 self-test's four questions.
 
 ## Provenance
+
+See also ZLab synthesis ([19-zlab-synthesis-and-tensions.md](./19-zlab-synthesis-and-tensions.md)),
+the ZLab Figure Guide (`[ZLab: FG.1]`, [figure-guide-cn.md](../zlab-guides/figure-guide-cn.md)),
+and the operational Goldfish 1 cold-read gate ([20-egm-cold-read-acceptance-gate.md](./20-egm-cold-read-acceptance-gate.md)).
 
 The research summarized above was gathered by web search at the user's
 explicit request, specifically to test (not simply confirm) the premise

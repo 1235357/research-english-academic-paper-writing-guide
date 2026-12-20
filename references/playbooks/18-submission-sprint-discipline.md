@@ -184,7 +184,9 @@ re-pastes it, and nothing prompts that step automatically.
 - **R14.** Treat the submission form as a reviewed artifact in its own
   right. Diff its abstract against the compiled PDF's abstract, verbatim,
   as a required step before submitting — not as an afterthought once the
-  PDF is finalized.
+  PDF is finalized. **`[ZLab: SUB.2]`** On OpenReview and arXiv, strip all
+  LaTeX commands (e.g., `\citet{}`, `\emph{}`, `\methodname{}`) from the
+  plain-text abstract and verify math symbols and links render cleanly.
 - **R15.** Any terminology change made in the manuscript — a renamed
   method, a term an advisor asked to be dropped — must be swept through the
   form fields too, not only the manuscript body. A reviewer who searches
@@ -232,9 +234,40 @@ that a per-column or per-element measurement catches directly.
   regress more than once across a sprint if a later, unrelated change
   touches the same region.
 
+### ZLab typography, placement, and final-package rules
+
+- **`[ZLab: LA.1]` No widow lines or widow paragraphs.** Trim a line or adjust
+  phrasing when a paragraph ends with 1–3 orphaned words (widow line) or pushes
+  a single line onto the next page/column (widow paragraph). Add
+  `\usepackage{microtype}` to reduce widow lines automatically.
+- **`[ZLab: LA.3]` Reader-friendly float placement.** Put each figure or table
+  closest to the text discussing it — typically right below the corresponding
+  experimental-setup paragraph.
+- **`[ZLab: LA.4]` Manual spacing pass after auto-layout.** Inspect gaps around
+  paragraphs, page bottoms, and figure–caption boundaries after LaTeX places
+  floats; adjust float positions or `\vspace` manually without violating venue
+  formatting rules.
+- **`[ZLab: SUB.3]` Clean public source before arXiv upload.** Hide all author
+  annotations (e.g., `\commentsfalse` toggle), and strip LaTeX source comments
+  plus unused files — full arXiv LaTeX sources are publicly downloadable.
+- **`[ZLab: SUB.4]` Post-acceptance arXiv tag.** Once accepted, record the
+  accepted venue in the arXiv `comments` field.
+
+For project setup (`[ZLab: P.1–P.5]`), appendix layout hygiene
+(`[ZLab: AP.1–AP.8]`), code release (`[ZLab: CR.1–CR.4]`), and dissemination
+(`[ZLab: D.1–D.6]`), see
+[21-code-release-and-dissemination.md](./21-code-release-and-dissemination.md).
+
 ---
 
-## 7. Sequencing under a hard page limit
+## 7. Sequencing under a hard page limit (T6: `[ZLab: LA.2]`, `[ZLab: SUB.1]`)
+
+**T6 — Page-limit timing:** Do **not** compress prose or layout to chase the
+page limit during drafting (`[ZLab: LA.2]`); keep the draft uncluttered and
+readable until the **final 24 hours**, then run R22–R25 below. For the final
+**conference submission**, the main text must hit the **exact page limit** —
+neither one line over nor one line under (`[ZLab: SUB.1]`); arXiv versions do
+not require exact-fill padding.
 
 Late in a sprint, the page budget becomes the binding constraint on nearly
 every other edit. The rules below follow from treating page budget as a
@@ -296,3 +329,12 @@ Avoid mechanical repetition, not necessary disclosure. Follow playbook 05's
   discovery about robustness. Publishing the null result as a finding
   invites a careful reviewer to derive the identity independently and
   conclude the authors mistook a tautology for a result.
+
+---
+
+## See also
+
+- ZLab synthesis and tensions (T1–T6): [19-zlab-synthesis-and-tensions.md](./19-zlab-synthesis-and-tensions.md)
+- EGM 3-Goldfish Cold-Read Acceptance Gate: [20-egm-cold-read-acceptance-gate.md](./20-egm-cold-read-acceptance-gate.md)
+- Project setup, Appendix, Code Release, Dissemination (`P.1–P.5`, `AP.1–AP.8`, `CR.1–CR.4`, `D.1–D.6`): [21-code-release-and-dissemination.md](./21-code-release-and-dissemination.md)
+- ZLab Writing Guide source copy (Chinese): [writing-guide-cn.md](../zlab-guides/writing-guide-cn.md)
