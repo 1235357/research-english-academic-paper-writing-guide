@@ -1,6 +1,6 @@
-# Quick Reference (v6.0.0): Three-Pillar Cheat Sheet
+# Quick Reference (v7.0.0): Three-Pillar Cheat Sheet
 
-Compact index unifying **Yu Jing's 14-module methodology (overview + 12 numbered lectures + 11-pre)**, **Zhuang Liu Lab's Writing & Figure Guides (`T1–T6` harmonized)**, and the **EGM 3-Goldfish Cold-Read Gate + 4 Python helper scripts**. For full workflows use [playbooks/](./playbooks/), [lectures/](./lectures/), and [zlab-guides/](./zlab-guides/).
+Compact index unifying **Yu Jing's 14-module methodology (overview + 12 numbered lectures + 11-pre)**, **Zhuang Liu Lab's Writing & Figure Guides (`T1–T6` harmonized)**, and the **EGM 3-Goldfish + Visual Goldfish Cold-Read Gate + 5 Python helper scripts**. For full workflows use [playbooks/](./playbooks/), [lectures/](./lectures/), and [zlab-guides/](./zlab-guides/).
 
 > Genre scope: these patterns primarily model empirical ML method papers. Adapt diagnostically to theory, dataset, systems, analysis, or negative-result papers without inventing novelty, methods, or positive outcomes.
 
@@ -67,18 +67,18 @@ Full harmonized synthesis: [19-zlab-synthesis-and-tensions.md](./playbooks/19-zl
 - **`FG.10`** Tools & export: vector PDF, `bbox_inches='tight'`/`pdfcrop`, HTML/CSS or Python → Chrome Print-to-PDF (avoid AI-HTML style, 3–4 layouts) or PowerPoint/Keynote → PDF; no Google Slides; Dropbox–Overleaf sync.
 
 ### 2.3 Six tension defaults (`T1–T6`)
-| ID | Tension | v6.0.0 Default |
+| ID | Tension | v7.0.0 Default |
 |---|---|---|
 | **T1** | Related Work placement (`S.8` vs. Intro → RW → Method) | **Before Conclusion** by default (*ConvNeXt*); after Intro only when venue/prerequisites demand it; always keep route-based synthesis ([04](./playbooks/04-related-work-and-method.md)). |
 | **T2** | Coined terms & contribution bullets (`G.1–G.2` vs. L03) | Ideally **≤1 new term**; state core contribution in **2–3 crisp sentences**; end-of-Intro bullets optional, **≤3** ([03](./playbooks/03-abstract-and-introduction.md)). |
 | **T3** | Method figure density (*MuKEA* vs. *MoCo*/*Wanda* `FG.4`) | **Two-Tier Visual Hierarchy**: simple core idea in Fig. 1; novel steps only in Method fig (*ET-BERT* alignment); boilerplate pipeline in secondary fig or Appendix ([14](./playbooks/14-figure-schema-and-rendering-gate.md)). |
 | **T4** | Caption length (ICASSP 2-clause vs. `FG.7`) | **Detailed self-contained caption** (`footnotesize`, below) is default; 2-clause minimalism is only the narrow venue-capped exception when pixels carry 100% of labels/numbers ([14](./playbooks/14-figure-schema-and-rendering-gate.md)). |
-| **T5** | Figure tooling (PowerPoint-only vs. `FG.10`) | **Dual-Track Vector Figure Workflow** (author-approval gate intact): `matplotlib` PDF for plots; HTML/CSS or Python → Chrome Print-to-PDF + `pdfcrop` (or PowerPoint/Keynote → PDF) for diagrams; never Google Slides or final text-to-image ([14](./playbooks/14-figure-schema-and-rendering-gate.md)). |
+| **T5** | Figure tooling (PowerPoint-only vs. `FG.10`) | **`draw.io`-Primary Vector Figure Workflow** (author-approval gate intact, [22](./playbooks/22-drawio-browser-visual-workflow.md)): Step 0 Visual Inspiration Harvest (cited PDFs + ZLab examples + Google Visual Search/Lens, pause on CAPTCHA) → **`draw.io` mxGraph XML** via `drawio_helper.py` (`audit --strict`, `export`) primary default; `matplotlib` PDF for plots; `app.diagrams.net` / HTML-CSS-SVG → Chrome/Edge Print-to-PDF + `pdfcrop` / PowerPoint-Keynote fallbacks → **Visual Goldfish Cold-Read** (PNG + caption only); never Google Slides or final text-to-image. |
 | **T6** | Table style & page-limit timing (`FG.6`, `LA.2`, `SUB.1`) | **MAE / Kaiming He tables** (no vertical lines, best-only bold); **defer page compression until final 24h**, then hit **exact conference page limit** (not arXiv) ([15](./playbooks/15-table-taxonomy-and-layout.md), [18](./playbooks/18-submission-sprint-discipline.md)). |
 
 ---
 
-## Pillar 3 — EGM 3-Goldfish Cold-Read Gate & 4 Python Helper Scripts
+## Pillar 3 — EGM 3-Goldfish + Visual Goldfish Gate & 5 Python Helper Scripts
 
 ### 3.1 EGM 3-Goldfish Cold-Read Acceptance Gate (`[ZLab: LLM.3–LLM.4]`)
 Run three independent **fresh-session** audits — strictly excluding `story-brief.md`, private rationale, chat history, and prior verdicts from all 3 packets — full protocol in [20-egm-cold-read-acceptance-gate.md](./playbooks/20-egm-cold-read-acceptance-gate.md):
@@ -86,22 +86,28 @@ Run three independent **fresh-session** audits — strictly excluding `story-bri
 2. **Goldfish 2 — Hostile Critic (Full Rubric Gate)**: reads exact frozen `main.tex`, `.bib`, and `paper.pdf` cold to emit a complete **Pass / Fail / N/A / UNINSPECTED** table across the **full 79 ZLab + 10 `FG` + 12 Yu Jing (`L01–L12`)** rubric with exact `file:line` / page citations.
 3. **Goldfish 3 — Submission, Evidence & Readiness Gate**: run on **re-frozen bytes after author-approved edits**; audits CLI receipts, experiment logs (`Ext. 13`, `Ext. 18`), `C.2`, `SUB.1–SUB.4`, `CR.*`, venue CFP/LLM rules (`LLM.2`), and the **Human Signoff Queue** (`LLM.1`).
 
-### 3.2 Four Python helper scripts
-Run from the skill root (or pass full paths to your manuscript files):
+### 3.2 Five Python helper scripts
+Run from the skill root with `python -B` (or pass full paths to your manuscript files):
 
 ```bash
 # 1. Deterministic title check (length <=15 words, red flags, casing)
-python scripts/check_title.py "Your Proposed Paper Title: A Concise Subtitle"
+python -B scripts/check_title.py "Your Proposed Paper Title: A Concise Subtitle"
 
 # 2. Descriptive prose-rhythm / monotony check (NOT a detector target)
-python scripts/measure_prose_rhythm.py path/to/main.tex
-python scripts/measure_prose_rhythm.py old.tex new.tex   # compare two drafts
+python -B scripts/measure_prose_rhythm.py path/to/main.tex
+python -B scripts/measure_prose_rhythm.py old.tex new.tex   # compare two drafts
 
 # 3. Generate a blank research-point canvas (demand/problem/method/validation)
-python scripts/new_research_point_canvas.py -o canvas.md
+python -B scripts/new_research_point_canvas.py -o canvas.md
 
 # 4. Automated ZLab LaTeX / BibTeX / layout static audit
-python scripts/audit_latex_zlab.py path/to/main.tex
+python -B scripts/audit_latex_zlab.py path/to/main.tex --bib refs.bib
+
+# 5. draw.io (mxGraph XML) scaffold, audit (DRAW.1-DRAW.4), preview-html, and export
+python -B scripts/drawio_helper.py scaffold --archetype pipeline -o figures/fig2.drawio
+python -B scripts/drawio_helper.py audit figures/fig2.drawio --json --strict
+python -B scripts/drawio_helper.py preview-html figures/fig2.drawio -o figures/fig2.html
+python -B scripts/drawio_helper.py export figures/fig2.drawio --out-dir figures --pdf --png
 ```
 
-For post-acceptance packaging, Appendix hygiene, code release, and dissemination, open [21-code-release-and-dissemination.md](./playbooks/21-code-release-and-dissemination.md).
+For executable 6-step visual workflows (Google Visual Search + `draw.io` + Visual Goldfish), open [22-drawio-browser-visual-workflow.md](./playbooks/22-drawio-browser-visual-workflow.md). For command-level end-to-end runbooks across all 5 workflows, open [23-concrete-agent-runbooks.md](./playbooks/23-concrete-agent-runbooks.md). For post-acceptance packaging, Appendix hygiene, code release, and dissemination, open [21-code-release-and-dissemination.md](./playbooks/21-code-release-and-dissemination.md).

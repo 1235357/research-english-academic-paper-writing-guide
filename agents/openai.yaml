@@ -1,5 +1,5 @@
 interface:
   display_name: "Research and English Academic Paper Writing Guide"
-  short_description: "Yu Jing + Princeton ZLab + EGM Cold-Read Gate (v6.0.0)"
+  short_description: "Yu Jing + ZLab + draw.io + Visual Goldfish (v7.0.0)"
   brand_color: "#1F4E79"
-  default_prompt: "Use $research-english-academic-paper-writing-guide to read the matching cleaned Yu Jing transcript(s) in references/lectures/ and Princeton ZLab guide section(s) in references/zlab-guides/ first, then audit or draft my research idea, paper section, figure, table, BibTeX, or release package—and run the EGM 3-Goldfish Cold-Read Gate before claiming readiness."
+  default_prompt: "Use $research-english-academic-paper-writing-guide to read the matching cleaned Yu Jing transcript(s) in references/lectures/ and Princeton ZLab guide section(s) in references/zlab-guides/ first, then execute the matching runbook (Playbook 23) — using Step 0 visual inspiration harvest, code-driven draw.io (scripts/drawio_helper.py), and the EGM 3-Goldfish + Visual Goldfish Cold-Read Gate before claiming readiness."

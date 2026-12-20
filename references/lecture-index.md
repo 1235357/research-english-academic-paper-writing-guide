@@ -35,7 +35,7 @@ All 14 published Bilibili videos are included locally as proofread, filler-free 
 
 ## Extension Playbooks (Beyond the Course Lectures)
 
-Playbooks 13–21 extend the course with evidence-integrity, figure-rendering, table-design, fast-reader triage, prose-rhythm, deadline-sprint, ZLab synthesis, EGM cold-read acceptance, and code-release/dissemination workflows. They are skill extensions rather than transcribed lecture content.
+Playbooks 13–23 extend the course with evidence-integrity, figure-rendering, table-design, fast-reader triage, prose-rhythm, deadline-sprint, ZLab synthesis, EGM cold-read acceptance, code-release/dissemination, `draw.io`/Visual Search/Visual Goldfish visual workflows, and concrete command-level agent runbooks. They are skill extensions rather than transcribed lecture content.
 
 | # | Playbook | Scope | Related Lectures |
 |---|---|---|---|
@@ -48,6 +48,8 @@ Playbooks 13–21 extend the course with evidence-integrity, figure-rendering, t
 | 19 | [19-zlab-synthesis-and-tensions.md](playbooks/19-zlab-synthesis-and-tensions.md) | Yu Jing ↔ ZLab 79+10 mapping, resolved tensions `T1–T6`, LaTeX & matplotlib templates | [L00](lectures/lecture-00-series-overview.md)–[L12](lectures/lecture-12-find-papers-literature-review.md) |
 | 20 | [20-egm-cold-read-acceptance-gate.md](playbooks/20-egm-cold-read-acceptance-gate.md) | EGM fresh-context 3-Goldfish cold-read gate (full 79+10+12 rubric & human signoff) | [L01](lectures/lecture-01-overview.md)–[L12](lectures/lecture-12-find-papers-literature-review.md) |
 | 21 | [21-code-release-and-dissemination.md](playbooks/21-code-release-and-dissemination.md) | Project setup (`P.1–P.5`), appendix (`AP.1–AP.8`), code release (`CR.1–CR.4`), dissemination (`D.1–D.6`) | Extension |
+| 22 | [22-drawio-browser-visual-workflow.md](playbooks/22-drawio-browser-visual-workflow.md) | 6-step visual pipeline: Step 0 Google Visual Search harvest (CAPTCHA pause), `draw.io` primary default (`drawio_helper.py`), Visual Goldfish gate, reproducibility archive | [L06](lectures/lecture-06-motivation-figure.md)–[L08](lectures/lecture-08-framework-figure-extension.md) (companion) |
+| 23 | [23-concrete-agent-runbooks.md](playbooks/23-concrete-agent-runbooks.md) | Command-level runbooks for all 5 workflows: lit review/5W+1H/`三个一`, `story-brief.md` drafting, `draw.io`+Visual Goldfish loop, DBLP/CrossRef+LaTeX/PDF audit, release launch | [L01](lectures/lecture-01-overview.md)–[L12](lectures/lecture-12-find-papers-literature-review.md) (companion) |
 
 ## 配套开源指南：普林斯顿刘壮教授（ZLab）论文写作与图表指南
 

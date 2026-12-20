@@ -1,6 +1,6 @@
 # EGM Cold-Read Acceptance Gate for Academic Papers
 
-> **Operational Adaptation:** Adapts **Elephant–Goldfish Model (EGM) v2.0.0** (Brian Suchy & Dave Rensin; human-signoff rule Slide 43; right-sizing rule Slide 44) from software design review to academic manuscript authoring and pre-submission QA, powered by **all 79 ZLab writing rules (`G.1`–`D.6`)**, **all 10 figure/table sections (`FG.1`–`FG.10`)**, and **Yu Jing's `L01`–`L12` closure criteria**. Cross-reference: [`19-zlab-synthesis-and-tensions.md`](./19-zlab-synthesis-and-tensions.md), [`16-fast-reader-and-skim-path.md`](./16-fast-reader-and-skim-path.md), [`17-native-register-and-ai-detection.md`](./17-native-register-and-ai-detection.md), [`18-submission-sprint-discipline.md`](./18-submission-sprint-discipline.md).
+> **Operational Adaptation:** Adapts **Elephant–Goldfish Model (EGM) v2.1.0** (Brian Suchy & Dave Rensin; human-signoff rule Slide 43; right-sizing rule Slide 44) from software design review to academic manuscript authoring and pre-submission QA, powered by **all 79 ZLab writing rules (`G.1`–`D.6`)**, **all 10 figure/table sections (`FG.1`–`FG.10`)**, and **Yu Jing's `L01`–`L12` closure criteria**. Cross-reference: [`19-zlab-synthesis-and-tensions.md`](./19-zlab-synthesis-and-tensions.md), [`16-fast-reader-and-skim-path.md`](./16-fast-reader-and-skim-path.md), [`17-native-register-and-ai-detection.md`](./17-native-register-and-ai-detection.md), [`18-submission-sprint-discipline.md`](./18-submission-sprint-discipline.md).
 
 More reviewers and unanimous verdicts do **not** prove correctness. Judgment remains the author's job (`LLM.1`, EGM Slide 43). Cold-read audits surface blind spots hidden by author familiarity; **agent review is never human signoff**.
 
@@ -14,8 +14,8 @@ Skip the full 3-Goldfish gate for tiny typo fixes or single-line LaTeX tweaks (E
 | --- | --- | --- | --- | --- |
 | **Elephant** (Main Writing Agent) | Persistent across drafting rounds. | Maintains `story-brief.md` (claims, decisions, open questions — analogous to EGM `concepts.md`), edits drafts **only** with author approval (`LLM.1`), reconciles Goldfish findings on evidence, maintains `revision-ledger.json`. | **Never** puts `story-brief.md`, private rationale, chat history, or prior verdicts inside any Goldfish packet. Never auto-rewrites prose silently (`LLM.1`). | Frozen review packet + minimal suggested diffs + reconciled ledger. |
 | **Goldfish 1** — Comprehension & Fast-Reader Cold Audit | **Fresh isolated session** (zero history, e.g. `fork_turns="none"` or new chat). | **Stage A (skim-only):** title, abstract, figures+captions, tables+captions, section headers. **Stage B (after locking Stage A answers):** full PDF/source sanity check only to record mismatches. | Must **not** receive `story-brief.md`, body prose during Stage A, prior verdicts, or author hints. Cannot ask Elephant for missing intent. | Blind restatement + `FG.1`, `G.1`, `G.2`, `G.3`, `S.4`, `YJ.02–03`, `YJ.06` verdict. |
-| **Goldfish 2** — Hostile Critic (Full Rubric Gate) | **Fresh isolated session** (different strong model when available, `LLM.4`). | Exact frozen `main.tex`, `.bib`, compiled `paper.pdf` (plus rendered figure pages as images when inspecting visuals), optional `README.md`/repo if `CR.*` in scope. | Must **not** receive `story-brief.md`, Goldfish 1 prose notes (except where explicitly running sequential reconciliation), or prior verdicts. Must **not** edit files directly (`LLM.1`). | Complete **Pass / Fail / N/A / UNINSPECTED** table across **79 ZLab + 10 FG + L01–L12** rules with exact `file:line` / page citations. |
-| **Goldfish 3** — Submission, Evidence & Readiness Gate | **Fresh isolated session** run **after** edits re-freeze bytes. | Newly frozen `main.tex`, `.bib`, `paper.pdf`, experiment receipts/logs (`Ext. 13`, `Ext. 18`), OpenReview/arXiv abstract text, venue CFP rules, Python audit outputs. | Must **not** receive `story-brief.md` or reuse pre-edit reports from changed bytes. Must **not** claim citation authenticity without checking real external metadata/primary source. | Deterministic tool outputs + `C.2`/`SUB.*`/`Ext. 18` pass/fail + **Human Signoff Queue**. |
+| **Goldfish 2** — Hostile Critic (Full Rubric Gate) | **Fresh isolated session** (different strong model when available, `LLM.4`). | Exact frozen `main.tex`, `.bib`, compiled `paper.pdf` (plus rendered figure `.png` previews / PDF page images for Visual Goldfish pixel checks), optional `README.md`/repo if `CR.*` in scope. | Must **not** receive `story-brief.md`, raw `.drawio` authoring notes, Goldfish 1 prose notes (except where explicitly running sequential reconciliation), or prior verdicts. Must **not** edit files directly (`LLM.1`). | Complete **Pass / Fail / N/A / UNINSPECTED** table across **79 ZLab + 10 FG + L01–L12** rules (101 rows) + Visual Goldfish pixel checks with exact `file:line` / page citations. |
+| **Goldfish 3** — Submission, Evidence & Readiness Gate | **Fresh isolated session** run **after** edits re-freeze bytes. | Newly frozen `main.tex`, `.bib`, `paper.pdf`, experiment receipts/logs (`Ext. 13`, `Ext. 18`), `drawio_helper.py audit` receipts, OpenReview/arXiv abstract text, venue CFP rules, Python audit outputs. | Must **not** receive `story-brief.md` or reuse pre-edit reports from changed bytes. Must **not** claim citation authenticity without checking real external metadata/primary source. | Deterministic tool outputs (incl. `DRAW.1–DRAW.4`) + `C.2`/`SUB.*`/`Ext. 18` pass/fail + **Human Signoff Queue**. |
 
 > **Honest isolation disclosure:** If the host tool cannot spawn a truly isolated no-history session, label the run as **"same-context review (not cold)"** — never pretend an inherited thread is cold. If a reviewer cannot inspect binary PDF pages visually (text-only mode), mark visual rules (`FG.2`, `FG.4`, `FG.5`, `FG.8`, `FG.9`, `LA.1`, `LA.4`, `AP.2`) as `UNINSPECTED` rather than `PASS`.
 
@@ -52,7 +52,8 @@ Freeze inputs before launching any Goldfish session. Record SHA-256 hashes so ev
     "story-brief.md",
     "prior-goldfish-reports/*",
     "revision-ledger.json",
-    "author-chat-transcript"
+    "author-chat-transcript",
+    "*.drawio (excluded from Visual Goldfish pixel pass; audited separately by Goldfish 3)"
   ],
   "reviewer_visual_access": "pdf-pages-rendered | text-only (marks visual rules UNINSPECTED)"
 }
@@ -325,6 +326,7 @@ Frozen inputs attached: [main.tex, refs.bib, build/paper.pdf, openreview_abstrac
 
 Run & attach raw outputs for the deterministic local checks (adjust paths to skill root):
   python -B scripts/audit_latex_zlab.py main.tex --bib refs.bib
+  python -B scripts/drawio_helper.py audit figures/<each>.drawio --json --strict   # if .drawio sources exist
   python -B scripts/check_title.py "<EXACT PAPER TITLE>"
   python -B scripts/measure_prose_rhythm.py main.tex   # readability monotony check only, NOT a detector target
 
@@ -338,6 +340,26 @@ Verify item by item:
 Output: tool outputs, PASS/FAIL/BLOCKED table, unresolved blockers, Human Signoff Queue, limitations.
 ```
 
+### Template D — Visual Goldfish (Per-Figure Pixel Cold-Read, `Ext. 22` Step 3)
+
+Use whenever a `.drawio` / HTML / `matplotlib` figure is exported or modified, **before** author visual signoff:
+
+```text
+You are Visual Goldfish, a fresh-context multimodal vision reviewer inspecting ONE rendered academic figure.
+You have ZERO prior context. Do NOT edit any files.
+
+Attached ONLY: [figures/figX.png (3x high-DPI or 100%-zoom PDF crop)], exact draft caption, target width (1-col ~3.25 in | 2-col ~6.875 in).
+Forbidden inputs (verify none attached): story-brief.md, chat history, prior verdicts, raw .drawio XML / authoring notes.
+
+Check pixels strictly and output PASS | FAIL + exact box/region location:
+1. Standalone skim takeaway (FG.1, L06-L07): state what the figure shows in 1-2 sentences BEFORE checking the caption; flag any mismatch.
+2. Zero clipping / overflow / overlap / ghost duplicates (Ext. 14 tell #7): verify every multi-line label stays inside its box and no arrow shaft crosses text.
+3. Typography & print legibility (FG.2): sans-serif (Arial/Helvetica), roughly caption-sized at target print width at 100% zoom, zero tiny ticks.
+4. Anti-slop & ink hygiene (FG.4, FG.5, FG.10): pure #000000 ink/borders/arrows, no drop shadows, no ALL-CAPS labels, no curved gray arrows, no rounded bar corners, balanced spacing.
+5. Formula & metric hygiene (T3, L08): no reported benchmark tables or raw un-worked equations inside framework diagrams (illustrative/toy convention numbers OK).
+Output: PASS / FAIL per check, defect coordinates/regions, minimal fix suggestion, overall figure verdict: PASS | BLOCKED.
+```
+
 ---
 
 ## 6. Automated Pre-Flight Command Summary
@@ -346,8 +368,9 @@ Run locally before launching Goldfish 2/3 (`-B` avoids `__pycache__`):
 
 ```bash
 python -B ../../scripts/audit_latex_zlab.py main.tex --bib refs.bib
+python -B ../../scripts/drawio_helper.py audit figures/fig1.drawio --json --strict
 python -B ../../scripts/check_title.py "Your Exact Paper Title"
 python -B ../../scripts/measure_prose_rhythm.py main.tex
 ```
 
-Treat tool findings as **diagnostic reports, not blind mandates** (`Ext. 18` R2): inspect each flagged `file:line`, confirm whether it reflects an error or a deliberate human trade-off, and record every resolution in the Scoped Revision Ledger.
+For full command-level sequences across drafting, literature review, figures, BibTeX/PDF audit, and release, see [23-concrete-agent-runbooks.md](./23-concrete-agent-runbooks.md). Treat tool findings as **diagnostic reports, not blind mandates** (`Ext. 18` R2): inspect each flagged `file:line` or `cell_id`, confirm whether it reflects an error or a deliberate human trade-off, and record every resolution in the Scoped Revision Ledger.

@@ -47,30 +47,38 @@ and the manuscript's prose must already be complete and internally consistent
 — finishing the *text* around a figure does not require the figure itself to
 exist yet.
 
-**Tool choice matters, and is not neutral (T5: Dual-Track Vector Figure Workflow `[ZLab: FG.10]`).**
+**Tool choice matters, and is not neutral (T5: `draw.io`-Primary Vector Figure Workflow `[ZLab: FG.10]`, `Ext. 22`).**
 Favor workflows that produce **crisp vector PDFs** and keep every element
 independently re-editable across iterations without rebuilding the whole
 figure. The earlier advisor session (see Provenance) favored PowerPoint over
-Illustrator/Figma for modular manual edits; ZLab's Figure Guide expands this
-into a **Dual-Track Vector Figure Workflow** (always keeping the author-approval
-rendering gate above):
+Illustrator/Figma for modular manual edits; v7.0.0 standardizes **T5** around
+code-driven **`draw.io` (mxGraph XML)** as the primary default for diagrams,
+`matplotlib` for plots, and explicit vector fallbacks (full 6-step executable
+pipeline in [22-drawio-browser-visual-workflow.md](./22-drawio-browser-visual-workflow.md)),
+always keeping the author-approval rendering gate above:
 
-- **Track A — Data plots (`matplotlib` → vector `.pdf` `[ZLab: FG.5]`, `[ZLab: FG.10]`):**
+- **Primary default — Diagrams and architecture figures (`draw.io` mxGraph XML via [`../../scripts/drawio_helper.py`](../../scripts/drawio_helper.py)):**
+  generate compliant starter layouts (`contrast`, `pipeline`, `grid`), edit
+  mxGraph XML directly (Arial/Helvetica, `#000000` ink/lines/arrows,
+  `#483e8c`/`#1b76d2`/`#dc8969`, zero drop shadows/ALL-CAPS/rounded bar slop),
+  pass `drawio_helper.py audit --strict` (`DRAW.1–DRAW.4`), export vector PDF
+  + 3× PNG (auto-detects local `draw.io` CLI or headless Chrome/Edge
+  `preview-html` fallback), and pass the mandatory **EGM Visual Goldfish
+  Cold-Read Gate** (rendered PNG + caption only) before author signoff.
+- **Data plots (`matplotlib` → vector `.pdf` `[ZLab: FG.5]`, `[ZLab: FG.10]`):**
   embed editable sans-serif fonts (`pdf.fonttype: 42`, Arial/Helvetica), use
   curated colors (`#483e8c`, `#1b76d2`, `#dc8969`), landscape aspect ratio
   (wider than tall), pure rectangular bars (no rounded corners), faint dashed
   gridlines, manually chosen clean Y-axis ticks (never auto ticks like `30.3,
   71.1, 96.9`), blue-orange heatmaps (never red-green), and export with
   `bbox_inches='tight'`.
-- **Track B — Diagrams and architecture figures (`[ZLab: FG.10]`):** build via
-  **HTML/CSS or Python → Chrome Print-to-PDF (true vector, never HTML→PNG→PDF)
-  + `pdfcrop`**, storing the editable source beside the PDF — generate **3–4
-  layout options side by side** on one HTML page to pick from rather than
-  tweaking one draft incrementally, and pass the anti-AI-HTML-style checklist
-  in Phase 2 Step 2. Alternatively, use **PowerPoint or Keynote → vector PDF**
-  when heavy manual dragging is faster. **Never use Google Slides**, never
-  ship PNG/JPG for plots or diagrams, and never ship single-pass text-to-image
-  output as final art.
+- **Approved diagram fallbacks (`[ZLab: FG.10]`):** open `.drawio` in the IDE
+  built-in browser / **`app.diagrams.net`**, build **HTML/CSS/SVG → headless
+  Chrome/Edge Print-to-PDF (true vector, never HTML→PNG→PDF) + `pdfcrop`**
+  (3–4 layout options side by side on one HTML page, anti-AI-HTML checklist), or
+  use **PowerPoint / Keynote → vector PDF** when heavy manual dragging is
+  faster. **Never use Google Slides**, never ship PNG/JPG for plots or
+  diagrams, and never ship single-pass text-to-image output as final art.
 
 Confirm tool choice against your advisor or venue convention, and treat
 modular re-editability plus vector PDF output as the invariant requirement.
@@ -232,10 +240,11 @@ recorded in 2022):
   specifically (tells 2, 3, 4, 5 have no course-diagnosed parallel at all —
   only tells 1 and, loosely, 6 do, per above).
 - The earlier advisor session's PowerPoint-over-Illustrator/Figma tool
-  preference (now generalized into **T5**'s Dual-Track Vector Figure Workflow
-  `[ZLab: FG.10]`: code/HTML/Python → Chrome Print-to-PDF or `matplotlib` PDF,
-  plus PowerPoint/Keynote → PDF when manual layout dominates; never Google
-  Slides).
+  preference (now generalized into **T5**'s `draw.io`-Primary Vector Figure
+  Workflow `[ZLab: FG.10]`, `Ext. 22`: code-driven `draw.io` mxGraph XML via
+  `scripts/drawio_helper.py` primary default, `matplotlib` PDF for plots, plus
+  browser `app.diagrams.net` / HTML-CSS-SVG Print-to-PDF / PowerPoint-Keynote
+  fallbacks; never Google Slides).
 - The fragments-yes/whole-figure-no AI-material line and its "one rat
   dropping ruins the pot" framing.
 - The two AI-prompt optimization techniques (module-by-module generation;
@@ -449,6 +458,13 @@ reverse-image-search tool if Google Lens is unavailable):
 5. Take a promising result and feed it back into Google Lens for another
    round, to diverge outward into more same-domain candidates.
 
+> **Hard CAPTCHA / anti-bot boundary & fallback (`Ext. 22` Step 0):** If Google
+> Images, Google Visual Search / Lens, or any publisher page triggers a CAPTCHA,
+> "verify you are human" challenge, or anti-bot gate, **pause cleanly and report
+> it to the user** — never bypass, solve, wait out, or scrape around it. Fall
+> back immediately to **arXiv**, **Papers with Code**, **Semantic Scholar**,
+> and bundled local exemplars under `references/zlab-guides/examples/`.
+
 **Selection criteria** — discard a candidate unless it passes all of these:
 - Same task domain as the actual paper (a video-task paper needs
   video-task references; a visually-similar figure from an audio, pure-text,
@@ -481,25 +497,33 @@ Do not proceed to Step 2 with zero references found — if nothing
 domain-and-type-matched exists, say so explicitly and treat the figure as a
 harder, more original design problem, not a shortcut to skip sourcing.
 
-### Step 2: Hand-adapt with the Dual-Track Vector Figure Workflow (T5 `[ZLab: FG.10]`)
+### Step 2: Hand-adapt with the `draw.io`-Primary Vector Figure Workflow (T5 `[ZLab: FG.10]`, `Ext. 22`)
 
 Using sourced references for structural inspiration, the author or an agent
 explicitly asked to render that specific figure produces **vector PDF**
 artwork (`pdfcrop` for diagrams, `bbox_inches='tight'` for `matplotlib`).
-Follow the Dual-Track workflow from "Core rule":
+Follow **T5** (executable commands in
+[22-drawio-browser-visual-workflow.md](./22-drawio-browser-visual-workflow.md)):
 
-- **Track A (`matplotlib` → vector `.pdf` `[ZLab: FG.5]`, `[ZLab: FG.10]`):**
+- **Primary default for diagrams (`draw.io` mxGraph XML via [`../../scripts/drawio_helper.py`](../../scripts/drawio_helper.py)):**
+  `scaffold` (`contrast` / `pipeline` / `grid`) → customize XML (`&#xa;` for
+  multi-line labels) → `audit --strict` (`DRAW.1–DRAW.4`) → `export --pdf --png`
+  (auto-uses local `draw.io` CLI when installed, or headless Chrome/Edge
+  rendering `preview-html` + install/browser notes) → **mandatory EGM Visual
+  Goldfish Cold-Read** passing rendered PNG + caption only to a fresh-context
+  multimodal vision reviewer before author signoff.
+- **Data plots (`matplotlib` → vector `.pdf` `[ZLab: FG.5]`, `[ZLab: FG.10]`):**
   `pdf.fonttype: 42`, Arial/Helvetica, `#483e8c`/`#1b76d2`/`#dc8969`, landscape
   aspect ratio, pure rectangular bars, faint dashed grid, manual clean ticks,
   blue-orange heatmap, `bbox_inches='tight'`.
-- **Track B (HTML/CSS or Python → Chrome Print-to-PDF vector + `pdfcrop`, OR
-  PowerPoint/Keynote → vector PDF `[ZLab: FG.10]`):** never Google Slides,
-  never HTML→PNG→PDF, never PNG/JPG for plots or diagrams, and never ship a
-  single-pass text-to-image figure as final art. When using HTML/CSS, have the
-  agent render **3–4 layout candidates side by side** on one page so you pick
-  the best layout rather than polishing one weak layout iteratively. Keep the
-  source file alongside the PDF, and consider **Dropbox–Overleaf sync** so
-  regenerated local PDFs update automatically.
+- **Approved diagram fallbacks (`app.diagrams.net` / HTML-CSS-SVG → headless Chrome/Edge Print-to-PDF vector + `pdfcrop`, OR PowerPoint/Keynote → vector PDF `[ZLab: FG.10]`):**
+  never Google Slides, never HTML→PNG→PDF, never PNG/JPG for plots or diagrams,
+  and never ship a single-pass text-to-image figure as final art. When using
+  HTML/CSS, render **3–4 layout candidates side by side** on one page so you
+  pick the best layout rather than polishing one weak layout iteratively. Keep
+  the editable `.drawio`/`.html`/`.py`/`.pptx` source beside the PDF, and
+  consider **Dropbox–Overleaf sync** so regenerated local PDFs update
+  automatically.
 
 **Typography, diagram hygiene, layout, and visual rhythm (`[ZLab: FG.2]`,
 `[ZLab: FG.4]`, `[ZLab: FG.8–FG.9]`):**
@@ -749,7 +773,7 @@ beginner-oriented hand-drawing walkthrough covering, at minimum:
    (Phase 1, Steps 2-5 — cross-reference the schema entry rather than
    duplicating it)
 4. The exact draft caption — detailed and self-contained by default (`[ZLab: FG.7]`, never 0.5–1 line for core figures; `footnotesize`, placed below unless venue overrides)
-5. Which Dual-Track vector tool the author will use (`[ZLab: FG.10]`: `matplotlib` PDF, HTML/CSS or Python → Chrome Print-to-PDF + `pdfcrop`, or PowerPoint/Keynote → PDF; never Google Slides), and which sourced reference is the starting template
+5. Which **T5** vector tool the author will use (`[ZLab: FG.10]`, `Ext. 22`: `draw.io` mxGraph XML via `scripts/drawio_helper.py` primary default, `matplotlib` PDF for plots, or `app.diagrams.net` / HTML-CSS-SVG → Chrome/Edge Print-to-PDF + `pdfcrop` / PowerPoint-Keynote → PDF fallbacks; never Google Slides), and which sourced reference is the starting template
 6. The AI-tell checklist plus Anti-AI-HTML-style checklist (`[ZLab: FG.10]`) and typography/layout checks (`[ZLab: FG.2]`, `[ZLab: FG.4]`, `[ZLab: FG.8–FG.9]`), to be re-run once a draft exists
 7. The two-tier test above (layperson appeal + expert legibility), to be
    re-run once a draft exists
@@ -773,6 +797,7 @@ themselves or a labmate.
   to **T4** / `[ZLab: FG.7]` above).
 - Course-wide compact rules: `references/quick-reference.md`
 - ZLab synthesis and tensions (T1–T6): [19-zlab-synthesis-and-tensions.md](./19-zlab-synthesis-and-tensions.md)
+- Executable `draw.io` + Visual Search + Visual Goldfish workflow (`Ext. 22`): [22-drawio-browser-visual-workflow.md](./22-drawio-browser-visual-workflow.md)
 - ZLab Figure & Table Guide source copy (Chinese, `FG.1–FG.10`): [figure-guide-cn.md](../zlab-guides/figure-guide-cn.md)
 - **External sources for this playbook's non-course content** (added by
   explicit user request, not derived from Yu Jing's course): (1) Li, Weng,
@@ -786,7 +811,8 @@ themselves or a labmate.
   techniques, the two-tier test, and the "no metrics/formulas in a framework
   figure" rule. (3) Zhuang Liu Lab's Figure Guide (`FG.1–FG.10`), providing
   the **T3–T5** harmonization defaults (Two-Tier Visual Hierarchy, detailed
-  captions, Dual-Track Vector Figure Workflow, font/palette/layout rhythm).
+  captions, `draw.io`-Primary Vector Figure Workflow with HTML/PPT/Keynote
+  fallbacks, font/palette/layout rhythm).
   The specific
   duplicated-text rendering defect in the AI-tell checklist (tell 7) was
   independently found in this skill's own case-review process on a real

@@ -135,7 +135,7 @@ Avoid using the figure for traditional method comparison. Put that in motivation
 
 ### DualVD lesson: complex can still be clear
 
-> **v6.0.0 signpost (T3 / `[ZLab: FG.4]`):** Reserve detailed pipelines for secondary Method figures or the Appendix whenever a simpler core-idea Figure 1 works better; see [19-zlab-synthesis-and-tensions.md](./19-zlab-synthesis-and-tensions.md).
+> **v7.0.0 signpost (T3 / `[ZLab: FG.4]`):** Reserve detailed pipelines for secondary Method figures or the Appendix whenever a simpler core-idea Figure 1 works better; see [19-zlab-synthesis-and-tensions.md](./19-zlab-synthesis-and-tensions.md) and [22-drawio-browser-visual-workflow.md](./22-drawio-browser-visual-workflow.md).
 
 A complicated diagram is acceptable when:
 
